@@ -1,0 +1,96 @@
+/* Admin panel styling — extends the public site's design tokens (css/style.css) */
+
+body{ background:var(--bg-alt); }
+
+/* The [hidden] attribute is how admin.js toggles the login screen vs. the
+   app shell. Author-stylesheet rules always beat the browser's built-in
+   `[hidden]{display:none}` rule regardless of selector specificity, so any
+   element we give an explicit `display` value to (like .admin-login-wrap
+   below) must have this override too, or toggling .hidden in JS will not
+   actually hide it. */
+#login-screen[hidden], #app[hidden]{ display:none !important; }
+
+/* ---- Login screen ---- */
+.admin-login-wrap{
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:linear-gradient(135deg,var(--navy-900),var(--navy-700));
+}
+.admin-login-card{
+  width:100%; max-width:380px; background:var(--white); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg); padding:40px 36px; text-align:center;
+}
+.admin-login-logo{ width:52px; height:52px; margin-bottom:14px; }
+.admin-login-card h1{ font-size:20px; font-weight:800; color:var(--navy-900); }
+.admin-login-sub{ margin-top:8px; margin-bottom:24px; font-size:13.5px; color:var(--gray-600); }
+.admin-login-card .form-row{ text-align:left; margin-bottom:14px; }
+.admin-login-card label{ display:block; font-size:13px; font-weight:700; color:var(--gray-700); margin-bottom:6px; }
+.admin-login-card input{
+  width:100%; padding:11px 14px; border:1px solid var(--gray-200); border-radius:var(--radius-sm);
+  font-size:14.5px; font-family:inherit;
+}
+.admin-login-card input:focus{ outline:none; border-color:var(--blue-600); }
+.admin-error{ color:#C0392B; font-size:13px; font-weight:600; margin:-4px 0 14px; text-align:left; }
+
+/* ---- Shell ---- */
+.admin-header{ background:var(--white); border-bottom:1px solid var(--gray-100); position:sticky; top:0; z-index:10; }
+.admin-header-inner{
+  max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center;
+  justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.admin-brand{ display:flex; align-items:center; gap:10px; font-weight:800; color:var(--navy-900); font-size:15.5px; }
+.admin-brand img{ width:28px; height:28px; }
+.admin-header-actions{ display:flex; align-items:center; gap:10px; }
+.admin-header-actions .btn{ padding:9px 16px; font-size:13.5px; }
+.admin-save-status{ font-size:13px; color:var(--gray-600); font-weight:600; min-width:80px; text-align:right; }
+.admin-save-status.ok{ color:#1E8E5A; }
+.admin-save-status.err{ color:#C0392B; }
+
+.admin-body{ max-width:1200px; margin:0 auto; padding:24px; display:flex; gap:24px; align-items:flex-start; }
+.admin-tabs{
+  flex:0 0 200px; display:flex; flex-direction:column; gap:4px; position:sticky; top:82px;
+}
+.admin-tabs button{
+  text-align:left; padding:11px 14px; border-radius:var(--radius-sm); border:none; background:transparent;
+  font-size:14px; font-weight:700; color:var(--gray-700); cursor:pointer; font-family:inherit;
+}
+.admin-tabs button:hover{ background:var(--gray-100); }
+.admin-tabs button.active{ background:var(--navy-900); color:var(--white); }
+
+.admin-content{ flex:1; min-width:0; }
+.admin-section{ background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); padding:28px 32px; margin-bottom:20px; }
+.admin-section h2{ font-size:17px; font-weight:800; color:var(--navy-900); margin-bottom:4px; }
+.admin-section .admin-section-desc{ font-size:13px; color:var(--gray-600); margin-bottom:20px; }
+
+.admin-field{ margin-bottom:18px; }
+.admin-field label{ display:block; font-size:13px; font-weight:700; color:var(--gray-700); margin-bottom:6px; }
+.admin-field .hint{ font-weight:500; color:var(--gray-400); font-size:12px; margin-left:6px; }
+.admin-field input[type=text], .admin-field textarea{
+  width:100%; padding:10px 13px; border:1px solid var(--gray-200); border-radius:var(--radius-sm);
+  font-size:14px; font-family:inherit; color:var(--gray-900); background:var(--white);
+}
+.admin-field textarea{ resize:vertical; min-height:70px; line-height:1.6; }
+.admin-field input:focus, .admin-field textarea:focus{ outline:none; border-color:var(--blue-600); }
+
+.admin-item-card{
+  border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:18px 20px; margin-bottom:14px; position:relative; background:var(--bg-alt);
+}
+.admin-item-card .admin-item-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.admin-item-card .admin-item-row.single{ grid-template-columns:1fr; }
+.admin-item-remove{
+  position:absolute; top:14px; right:14px; background:none; border:none; color:var(--gray-400);
+  font-size:13px; font-weight:700; cursor:pointer; font-family:inherit;
+}
+.admin-item-remove:hover{ color:#C0392B; }
+.admin-add-btn{
+  background:var(--white); border:1.5px dashed var(--gray-200); border-radius:var(--radius-sm);
+  padding:10px 16px; font-size:13.5px; font-weight:700; color:var(--blue-600); cursor:pointer;
+  font-family:inherit; width:100%;
+}
+.admin-add-btn:hover{ border-color:var(--blue-600); background:#F0F6FD; }
+.admin-fixed-note{ font-size:12px; color:var(--gray-400); margin-bottom:12px; }
+
+@media (max-width: 860px){
+  .admin-body{ flex-direction:column; }
+  .admin-tabs{ flex-direction:row; overflow-x:auto; position:static; width:100%; }
+  .admin-item-card .admin-item-row{ grid-template-columns:1fr; }
+}

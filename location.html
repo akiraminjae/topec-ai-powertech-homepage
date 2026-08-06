@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오시는길 | TOPEC AI POWERTECH</title>
+<meta name="description" content="TOPEC AI POWERTECH 오시는 길 안내 및 제안 문의. 서울특별시 강남구 삼성로95길 6, 토펙삼성빌딩.">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon-source.svg">
+<link rel="icon" type="image/png" href="assets/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+  .form-row{ display:grid; gap:8px; margin-bottom:18px; }
+  .form-row label{ font-size:13.5px; font-weight:700; color:var(--gray-700); }
+  .form-row input, .form-row textarea{
+    width:100%; padding:13px 16px; border:1px solid var(--gray-200); border-radius:var(--radius-sm);
+    font-family:inherit; font-size:14.5px; color:var(--gray-900); background:var(--white);
+  }
+  .form-row input:focus, .form-row textarea:focus{ outline:none; border-color:var(--blue-500); box-shadow:0 0 0 3px rgba(59,130,246,0.15); }
+  .form-row textarea{ resize:vertical; min-height:120px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo/symbol-mark.svg" alt="TOPEC AI POWERTECH 심볼"></span>
+      <span class="brand-word">
+        <span class="t1">TOPEC <span class="ai">AI</span> <span class="pt">POWERTECH</span></span>
+        <span class="t2">에너지 · AI 토탈 솔루션</span>
+      </span>
+    </a>
+    <nav class="nav-desktop">
+      <a href="index.html">홈</a>
+      <a href="about.html">회사소개</a>
+      <a href="business.html">사업분야</a>
+      <a href="location.html">오시는길</a>
+    </nav>
+    <div class="header-actions">
+      <a href="location.html#contact" class="btn btn-primary">제안 문의</a>
+      <button class="nav-toggle" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+  <nav class="nav-mobile">
+    <a href="index.html">홈</a>
+    <a href="about.html">회사소개</a>
+    <a href="business.html">사업분야</a>
+    <a href="location.html">오시는길</a>
+    <a href="location.html#contact">제안 문의</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Page hero -->
+  <section class="hero" style="padding:80px 0 64px;">
+    <div class="container" style="position:relative; z-index:2;">
+      <span class="hero-badge"><span class="dot"></span> Location</span>
+      <h1 style="font-size:clamp(30px,4vw,44px);">오시는 길</h1>
+      <p class="lead" style="max-width:640px;">서울특별시 강남구 삼성로95길 6, 토펙삼성빌딩으로 방문해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="section" style="padding-bottom:0;">
+    <div class="container">
+      <iframe
+        class="map-frame reveal"
+        src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%A1%9C95%EA%B8%B8%206&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="TOPEC AI POWERTECH 위치 지도">
+      </iframe>
+
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h4>주소</h4>
+          <p><span data-cms="site.addressLine1">서울특별시 강남구 삼성로95길 6</span><br><span data-cms="site.addressLine2">토펙삼성빌딩 (삼성동)</span></p>
+        </div>
+        <div class="loc-card reveal">
+          <h4>대중교통</h4>
+          <p>지하철 2호선 삼성역 · 9호선 봉은사역 인근<br>정확한 도보 경로는 방문 전 지도 앱으로 다시 확인해 주세요.</p>
+        </div>
+        <div class="loc-card reveal">
+          <h4>주차 안내</h4>
+          <p>건물 내 방문객 주차 공간이 제한적일 수 있으니, 대중교통 이용을 권장드립니다.</p>
+        </div>
+        <div class="loc-card reveal">
+          <h4>이메일 문의</h4>
+          <p><a class="email" href="mailto:minjae.kim@topec.co.kr" data-cms="site.email">minjae.kim@topec.co.kr</a><br>사업 제휴 및 서비스 문의를 받고 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact form -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>제안 문의</h2>
+        <p>아래 양식을 작성해 보내주시면, 이메일 클라이언트를 통해 담당자에게 바로 전달됩니다.</p>
+      </div>
+      <div class="contact-grid">
+        <form id="contact-form" class="reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html" novalidate>
+          <input type="hidden" name="form-name" value="contact">
+          <p style="position:absolute; left:-9999px;" aria-hidden="true">
+            <label>이 항목은 비워두세요: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+          <div class="form-row">
+            <label for="f-name">이름 *</label>
+            <input id="f-name" name="name" type="text" required placeholder="홍길동">
+          </div>
+          <div class="form-row">
+            <label for="f-company">회사명</label>
+            <input id="f-company" name="company" type="text" placeholder="(주)회사명">
+          </div>
+          <div class="form-row">
+            <label for="f-email">회신 받으실 이메일 *</label>
+            <input id="f-email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-row">
+            <label for="f-message">문의 내용 *</label>
+            <textarea id="f-message" name="message" required placeholder="문의하실 내용을 입력해 주세요."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">문의 보내기</button>
+          <p class="note" style="margin-top:12px;">* 보내주신 문의 내용은 담당자 이메일로 바로 전달됩니다.</p>
+        </form>
+        <div class="reveal">
+          <div class="card" style="background:var(--bg-alt); border:none;">
+            <div class="icon-badge">🏢</div>
+            <h3>TOPEC AI POWERTECH</h3>
+            <p><span data-cms="site.addressLine1">서울특별시 강남구 삼성로95길 6</span><br><span data-cms="site.addressLine2">토펙삼성빌딩</span></p>
+            <div class="divider" style="margin:20px 0;"></div>
+            <p><strong>이메일</strong><br><a class="email" href="mailto:minjae.kim@topec.co.kr" data-cms="site.email">minjae.kim@topec.co.kr</a></p>
+            <p style="margin-top:14px;"><strong>대표 전화</strong><br><span class="note" data-cms="site.phone">대표 전화번호는 확정 후 안내드릴 예정입니다.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo/symbol-mark-dark.svg" alt="TOPEC AI POWERTECH">
+          <span class="name">TOPEC AI POWERTECH</span>
+        </div>
+        <p class="footer-desc">AI와 에너지 기술을 결합한 ESS 토탈케어 솔루션으로 안전하고 효율적인 탄소중립 사회 실현에 기여합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h5>회사</h5>
+        <ul>
+          <li><a href="about.html">회사소개</a></li>
+          <li><a href="about.html#ceo">대표이사 소개</a></li>
+          <li><a href="business.html">사업분야</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>안내</h5>
+        <ul>
+          <li><a href="location.html">오시는 길</a></li>
+          <li><a href="location.html#contact">제안 문의</a></li>
+          <li><a href="mailto:minjae.kim@topec.co.kr" data-cms="site.email">minjae.kim@topec.co.kr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> TOPEC AI POWERTECH Co., Ltd. All rights reserved.</span>
+      <span><span data-cms="site.addressLine1">서울특별시 강남구 삼성로95길 6</span>, <span data-cms="site.addressLine2">토펙삼성빌딩</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cms-loader.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

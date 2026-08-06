@@ -1,0 +1,55 @@
+<svg width="1700" height="650" viewBox="0 0 1700 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TOPEC AI POWERTECH 로고">
+  <defs>
+    <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22A559"/>
+      <stop offset="55%" stop-color="#1596C9"/>
+      <stop offset="100%" stop-color="#1F5FD1"/>
+    </linearGradient>
+    <linearGradient id="chipGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F5FD1"/>
+      <stop offset="100%" stop-color="#0A1F44"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Battery -->
+  <path d="M90,330 C10,380 70,440 220,420" stroke="#1F5FD1" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <circle cx="220" cy="420" r="13" fill="#1F5FD1"/>
+  <rect x="150" y="40" width="64" height="36" rx="9" fill="#FFFFFF" stroke="#141414" stroke-width="13"/>
+  <rect x="100" y="76" width="160" height="340" rx="28" fill="#FFFFFF" stroke="#141414" stroke-width="13"/>
+  <rect x="124" y="94" width="112" height="68" rx="9" fill="#1F5FD1"/>
+  <rect x="124" y="170" width="112" height="68" rx="9" fill="#1596C9"/>
+  <rect x="124" y="246" width="112" height="68" rx="9" fill="#17A672"/>
+  <rect x="124" y="322" width="112" height="68" rx="9" fill="#22A559"/>
+
+  <!-- Wordmark -->
+  <text x="310" y="290" font-family="Georgia,'Times New Roman',serif" font-size="190" font-weight="700" letter-spacing="2" fill="#141414">TOPEC</text>
+  <text x="310" y="380" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" fill="#9CA3AF">&#8212;</text>
+  <text x="380" y="380" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" fill="#22A559">AI</text>
+  <text x="470" y="380" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" fill="#1F5FD1">POWERTECH</text>
+  <text x="970" y="380" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" fill="#9CA3AF">&#8212;</text>
+  <text x="310" y="430" font-family="Arial,Helvetica,sans-serif" font-size="28" letter-spacing="6" fill="#6B7280">AI &#183; ENERGY &#183; ESS PLATFORM</text>
+
+  <!-- Globe + AI chip emblem -->
+  <path d="M1230,150 A260,260 0 0,1 1590,270" stroke="#1F5FD1" stroke-width="10" fill="none" opacity="0.45"/>
+  <path d="M1210,190 A300,300 0 0,1 1630,290" stroke="#22A559" stroke-width="8" fill="none" opacity="0.35"/>
+  <circle cx="1430" cy="300" r="175" fill="url(#globeGrad)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3">
+    <line x1="1300" y1="210" x2="1360" y2="180"/>
+    <line x1="1360" y1="180" x2="1430" y2="200"/>
+    <line x1="1430" y1="200" x2="1490" y2="170"/>
+    <line x1="1310" y1="300" x2="1390" y2="280"/>
+    <line x1="1390" y1="280" x2="1470" y2="310"/>
+    <line x1="1330" y1="390" x2="1410" y2="370"/>
+    <line x1="1410" y1="370" x2="1480" y2="400"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="1360" cy="180" r="6"/>
+    <circle cx="1430" cy="200" r="6"/>
+    <circle cx="1390" cy="280" r="6"/>
+    <circle cx="1470" cy="310" r="6"/>
+    <circle cx="1410" cy="370" r="6"/>
+  </g>
+  <rect x="1500" y="430" width="170" height="170" rx="34" fill="url(#chipGrad3)"/>
+  <rect x="1532" y="462" width="106" height="106" rx="20" fill="#FFFFFF"/>
+  <text x="1585" y="536" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="800" fill="#0A1F44" text-anchor="middle">AI</text>
+</svg>

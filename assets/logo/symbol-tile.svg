@@ -1,0 +1,32 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TOPEC AI POWERTECH Symbol">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1F44"/>
+      <stop offset="100%" stop-color="#1948D6"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8FF3FF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="240" height="240" rx="52" fill="url(#bgGrad)"/>
+
+  <!-- ESS cell hexagon -->
+  <path d="M120,54 L191,96 L191,180 L120,222 L49,180 L49,96 Z"
+        fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="5"/>
+
+  <!-- Power / AI bolt -->
+  <path d="M126.1,123.8 L126.1,81.0 L71.1,148.2 L113.9,148.2 L113.9,191.0 L168.9,123.8 Z"
+        fill="url(#boltGrad)"/>
+
+  <!-- AI network nodes -->
+  <g stroke="#8FF3FF" stroke-opacity="0.65" stroke-width="2">
+    <line x1="200" y1="44" x2="216" y2="64"/>
+    <line x1="200" y1="44" x2="188" y2="66"/>
+    <line x1="216" y1="64" x2="188" y2="66"/>
+  </g>
+  <circle cx="200" cy="44" r="6.5" fill="#8FF3FF"/>
+  <circle cx="216" cy="64" r="4.5" fill="#8FF3FF"/>
+  <circle cx="188" cy="66" r="4.5" fill="#8FF3FF"/>
+</svg>
