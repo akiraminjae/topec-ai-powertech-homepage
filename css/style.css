@@ -382,6 +382,21 @@ td.num, th.num{ text-align:right; font-variant-numeric:tabular-nums; }
 .note{ font-size:13px; color:var(--gray-400); }
 .badge-soft{ display:inline-block; padding:4px 10px; border-radius:999px; background:rgba(25,72,214,0.08); color:var(--blue-600); font-size:12px; font-weight:700; }
 
+/* ---------- Legal pages ---------- */
+.legal-hero{ padding:130px 0 54px; background:linear-gradient(180deg,var(--bg-alt),var(--white)); }
+.legal-hero h1{ font-size:clamp(30px,4vw,46px); color:var(--navy-900); font-weight:900; }
+.legal-hero p{ margin-top:14px; color:var(--gray-600); line-height:1.8; }
+.legal-content{ padding:56px 0 110px; }
+.legal-document{ max-width:880px; }
+.legal-document h2{ margin:46px 0 14px; color:var(--navy-900); font-size:22px; font-weight:800; }
+.legal-document h2:first-child{ margin-top:0; }
+.legal-document h3{ margin:26px 0 10px; color:var(--gray-900); font-size:17px; }
+.legal-document p,.legal-document li{ color:var(--gray-600); font-size:15px; line-height:1.85; }
+.legal-document ul{ margin:10px 0 0 20px; list-style:disc; display:grid; gap:7px; }
+.legal-document a{ color:var(--blue-600); text-decoration:underline; text-underline-offset:3px; }
+.legal-meta{ margin-bottom:34px; padding:18px 22px; border:1px solid var(--gray-200); border-radius:var(--radius-md); background:var(--bg-alt); }
+.legal-meta p{ margin:0; }
+
 .cta-band{
   border-radius:32px;
   background:linear-gradient(135deg,var(--navy-900),var(--blue-600));
