@@ -299,9 +299,9 @@ canvas.honey{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 <header class="hd" id="hd">
   <a href="#top" class="logo" aria-label="토펙에이아이파워텍 홈"><img class="w" src="assets/logo_kr_white.svg" alt=""><img class="c" src="assets/logo_kr_color.svg" alt=""></a>
-  <nav aria-label="주 메뉴"><a href="#about">서비스</a><a href="#solution">솔루션</a><a href="#monitor">관제 데모</a><a href="about.html">회사소개</a><a href="location.html">오시는 길</a></nav>
+  <nav aria-label="주 메뉴"><a href="about.html">회사소개</a><a href="business.html">사업분야</a><a href="#monitor">관제 데모</a><a href="location.html">오시는 길</a></nav>
   <a class="pill mag" href="location.html#contact">도입 문의 <i></i></a>
-  <details class="mobile-nav"><summary>메뉴</summary><nav aria-label="모바일 메뉴"><a href="#about">서비스</a><a href="#solution">솔루션</a><a href="#monitor">관제 데모</a><a href="about.html">회사소개</a><a href="location.html">오시는 길</a><a href="location.html#contact">도입 문의</a></nav></details>
+  <details class="mobile-nav"><summary>메뉴</summary><nav aria-label="모바일 메뉴"><a href="about.html">회사소개</a><a href="business.html">사업분야</a><a href="#monitor">관제 데모</a><a href="location.html">오시는 길</a><a href="location.html#contact">도입 문의</a></nav></details>
 </header>
 
 <section class="hero" id="top">
@@ -582,6 +582,11 @@ $$('canvas.honey').forEach(cv => {
 })();
 function intro() {
   lenis.start();
+  const linkedSection = document.getElementById(location.hash.slice(1));
+  if (linkedSection) {
+    ScrollTrigger.refresh();
+    lenis.scrollTo(linkedSection, { immediate: true, offset: -76 });
+  }
   gsap.timeline()
     .to('.hero-media img', { scale: 1.06, duration: 2.4, ease: 'expo.out' })
     .to('.hero .line>span', { y: 0, duration: 1.3, stagger: .12, ease: 'expo.out' }, 0)
