@@ -1,0 +1,61 @@
+.mobile-nav { display: none; }
+.foot-links { display: flex; gap: 14px; color: #b9c1d6; }
+.foot-links a:hover, .foot-links a:focus-visible { text-decoration: underline; }
+
+.corporate {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 100px);
+  padding: clamp(60px, 9vw, 135px) var(--pad);
+}
+.corporate-location { border-top: 1px solid var(--line); }
+.corporate h2 {
+  margin: 12px 0 20px;
+  font-size: clamp(34px, 5vw, 68px);
+  letter-spacing: -.055em;
+  line-height: 1.13;
+}
+.corporate p { max-width: 55ch; margin: 8px 0; line-height: 1.65; }
+.corporate-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+.company-ceo {
+  display: grid;
+  grid-template-columns: minmax(100px, 30%) 1fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 42px);
+  padding: clamp(18px, 3.4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+.company-ceo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 28%; border-radius: 12px; }
+.company-ceo h3 { font-size: clamp(20px, 2.6vw, 32px); }
+.company-ceo a { display: inline-block; margin-top: 10px; color: var(--deep); text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .corporate { grid-template-columns: 1fr; }
+  .hd > a.pill { margin-left: auto; }
+  .hd .mobile-nav { display: block; margin-left: 12px; }
+  .mobile-nav summary { cursor: pointer; padding: 12px 5px; white-space: nowrap; }
+  .hd .mobile-nav[open] nav {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    right: var(--pad);
+    gap: 0;
+    padding: 8px;
+    min-width: 150px;
+    color: var(--ink);
+    background: var(--off);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px #14162a35;
+  }
+  .mobile-nav a { padding: 10px 14px; }
+}
+
+@media (max-width: 350px) {
+  .hd > a.pill { display: none; }
+  .hd .mobile-nav { margin-left: auto; }
+  .company-ceo { grid-template-columns: 1fr; }
+  .company-ceo img { width: min(45%, 140px); }
+}

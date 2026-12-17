@@ -1,330 +1,800 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOPEC AI POWERTECH | AI 기반 ESS 토탈케어 솔루션</title>
-<meta name="description" content="주식회사 토펙에이아이파워텍(TOPEC AI POWERTECH)은 AI와 에너지 기술을 결합한 ESS(에너지저장장치) 토탈케어 솔루션으로 안전하고 효율적인 탄소중립 사회를 만듭니다.">
-<link rel="icon" type="image/svg+xml" href="assets/logo/favicon-source.svg">
-<link rel="icon" type="image/png" href="assets/logo/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>토펙에이아이파워텍 | AI 기반 ESS 토탈케어</title>
+<meta name="description" content="토펙에이아이파워텍의 AI 기반 ESS 설계·감리, 원격 관제 및 운영관리 솔루션을 소개합니다.">
+<link rel="canonical" href="https://www.topecai.co.kr/">
+<meta property="og:title" content="토펙에이아이파워텍 | AI 기반 ESS 토탈케어">
+<meta property="og:description" content="ESS 설계·감리에서 원격 관제와 운영관리까지.">
+<meta property="og:image" content="https://www.topecai.co.kr/assets/logo/og-symbol.png">
+<link rel="icon" href="assets/symbol_color.svg">
+<link rel="stylesheet" href="css/redesign.css">
+<style>@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-style:normal;font-display:swap;src:url(vendor/PretendardVariable.woff2) format('woff2-variations')}</style>
+<style>
+:root{
+  --navy:#20223D; --ink:#14162A; --blue:#1F7AE5; --light:#4BA0F7; --deep:#0F5ED0; --off:#F2F2EE; --mute:#8A90A2; --line:rgba(32,34,61,.14);
+  --s1:#1D8E59; --s2:#7CA72E; --s3:#DFA300; --s4:#E7742E; --s5:#D54545;
+  --pad:clamp(20px,4.2vw,64px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto!important} .lenis.lenis-stopped{overflow:hidden}
+body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:var(--off);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+canvas.honey{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border:1px solid currentColor;border-radius:999px;font-size:15px;font-weight:600;position:relative;overflow:hidden;isolation:isolate;transition:color .4s;white-space:nowrap}
+.pill::before{content:'';position:absolute;inset:0;background:var(--blue);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+.pill:hover{color:#fff;border-color:var(--blue)} .pill:hover::before{transform:none}
+.pill i{width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-left:2px}
+.pill.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.fill::before{background:var(--navy)}
+.sec-h{font-size:clamp(34px,5vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1.08}
+.line{display:block;overflow:hidden;padding-bottom:.06em} .line>span{display:inline-block;transform:translateY(110%)}
+.br-m{display:none}
+
+/* cursor */
+.cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%}
+.cur{width:6px;height:6px;background:var(--blue);margin:-3px 0 0 -3px}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(31,122,229,.6);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s}
+.cur-ring.link{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--blue)}
+@media (hover:none),(max-width:900px){.cur,.cur-ring{display:none}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:250;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.loader svg{width:120px;height:138px;overflow:visible}
+.loader .ring{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:miter}
+.loader .num{position:absolute;left:var(--pad);bottom:40px;font-size:clamp(64px,10vw,150px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.loader .cap{position:absolute;right:var(--pad);bottom:52px;font-size:13px;letter-spacing:.18em;color:#AEB6CF}
+
+/* header */
+.hd{position:fixed;left:0;right:0;top:0;z-index:100;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);color:#fff;transition:transform .5s cubic-bezier(.7,0,.2,1),background .4s,color .4s,border-color .4s;border-bottom:1px solid rgba(255,255,255,.22)}
+.hd.hide{transform:translateY(-100%)}
+.hd.solid{background:rgba(242,242,238,.94);backdrop-filter:blur(10px);color:var(--ink);border-color:var(--line)}
+.hd .logo{height:46px;width:122px;position:relative;flex:none} .hd .logo img{height:46px;width:auto;max-width:none;position:absolute;left:0;top:0;transition:opacity .4s} .hd .logo .c{opacity:0} .hd.solid .logo .w{opacity:0} .hd.solid .logo .c{opacity:1}
+.hd nav{display:flex;gap:38px;font-size:15px;font-weight:500}
+.hd nav a{position:relative} .hd nav a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hd .pill{height:40px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;z-index:3;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--navy)}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.hero-media::after{content:'';position:absolute;inset:0;background:rgba(14,16,36,.4)}
+.hero canvas.honey{z-index:1;opacity:.9}
+.hero-in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,8vh,90px);z-index:2}
+.hero h1{font-size:clamp(44px,7.6vw,128px);font-weight:800;line-height:1.04;letter-spacing:-.045em;margin-top:18px}
+.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:34px}
+.hero .sub p{font-size:clamp(15px,1.35vw,20px);line-height:1.7;color:#DDE2EF;max-width:600px;opacity:0}
+.scroll-hint{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;opacity:0;flex:none}
+.scroll-hint b{width:1px;height:56px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.scroll-hint b::after{content:'';position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:drip 1.8s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes drip{to{top:100%}}
+
+/* curtain wrapper */
+.main{position:relative;z-index:2;background:var(--off);border-radius:0 0 clamp(48px,10vw,180px) clamp(48px,10vw,180px)}
+
+/* manifesto */
+.mani{height:220vh;position:relative}
+.mani-in{position:sticky;top:0;height:100vh;overflow:hidden}
+.mani-tx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);pointer-events:none}
+.mani p{font-size:clamp(28px,4.3vw,72px);font-weight:800;line-height:1.3;letter-spacing:-.035em;max-width:1300px}
+.mani .ch{color:#CDD0D8}
+.mani .eyebrow{margin-bottom:34px}
+
+/* numbers */
+.numsec{position:relative;overflow:hidden}
+.nums{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:0 var(--pad);pointer-events:none}
+.nums div{padding:44px 0 90px 28px;border-right:1px solid var(--line)}
+.nums div:first-child{padding-left:0} .nums div:last-child{border:0}
+.nums b{display:block;font-size:clamp(52px,7vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--navy)}
+.nums b small{font-size:.32em;letter-spacing:-.02em;margin-left:6px;color:var(--blue)}
+.nums span{display:block;margin-top:14px;font-size:15px;color:#5A6072;line-height:1.6}
+
+/* chapters */
+.chap{position:relative;height:100vh;overflow:hidden;color:#fff;background:var(--navy)}
+.chap .bg{position:absolute;inset:-8% 0;opacity:0}
+.chap .bg img{width:100%;height:100%;object-fit:cover}
+.chap .bg::after{content:'';position:absolute;inset:0;background:rgba(20,22,42,.6)}
+.chap .bg:first-child{opacity:1}
+.chap canvas.honey{z-index:1}
+.chap-in{position:absolute;inset:0;padding:120px var(--pad) 56px;display:flex;flex-direction:column;justify-content:space-between;z-index:2;pointer-events:none}
+.chap-top{display:flex;justify-content:space-between;gap:40px;align-items:flex-start}
+.ttl-set{position:relative;flex:1;height:1em;font-size:clamp(46px,8.4vw,150px)}
+.ttl{position:absolute;left:0;top:0;font-weight:800;letter-spacing:-.05em;line-height:.95;white-space:nowrap;visibility:hidden}
+.ttl.on{visibility:visible}
+.ttl .o{color:rgba(255,255,255,.16)}
+.ttl .f{position:absolute;left:0;top:0}
+.ttl .f span{opacity:0}
+.chap-desc{flex:0 0 min(420px,38vw);position:relative;min-height:220px}
+.chap-desc>div{position:absolute;inset:0;opacity:0;transform:translateY(20px)}
+.chap-desc>div:first-child{opacity:1;transform:none}
+.chap-desc .k{font-size:13px;letter-spacing:.18em;color:var(--light);font-weight:700}
+.chap-desc h3{font-size:clamp(22px,2vw,30px);font-weight:700;margin:12px 0 14px;letter-spacing:-.02em}
+.chap-desc p{font-size:15.5px;line-height:1.75;color:#D3D8E6}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden}
+.steps div{padding:22px 0 22px 36px;font-size:14px;font-weight:600;transition:background .5s,color .5s;white-space:nowrap}
+.steps div+div{border-left:1px solid rgba(255,255,255,.35)}
+.steps div small{display:block;font-size:11px;letter-spacing:.16em;color:#AEB6CF;margin-bottom:4px;transition:color .5s}
+.steps div.on{background:#fff;color:var(--navy)} .steps div.on small{color:var(--blue)}
+.chap-prog{position:absolute;right:var(--pad);top:50%;display:flex;flex-direction:column;gap:10px;z-index:3}
+.chap-prog i{width:3px;height:34px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.chap-prog i b{position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:top}
+
+/* horizontal features */
+.hz{position:relative}
+.hz-head{display:flex;justify-content:space-between;align-items:flex-end;padding:140px var(--pad) 40px;gap:40px}
+.hz-head p{max-width:420px;font-size:16px;line-height:1.75;color:#5A6072}
+.hz-pin{position:relative;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hz-track{position:relative;display:flex;gap:22px;padding:0 var(--pad);width:max-content}
+.card{width:clamp(280px,28vw,420px);height:clamp(380px,62vh,560px);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:var(--blue);transform:translateY(-8px)}
+.card .no{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.card .tag{position:absolute;right:30px;top:28px;font-size:12px;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:5px 12px}
+.card svg.ic{width:56px;height:56px;fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.2,.8,.2,1),stroke .4s}
+.card:hover svg.ic{transform:translateY(-6px) rotate(-6deg);stroke:var(--blue)}
+.card h4{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.card p{font-size:15px;line-height:1.7;color:#5A6072}
+.card.grp{padding:0;border:0;background:var(--navy);color:#fff}
+.card.grp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card.grp:hover img{transform:scale(1.07)}
+.card.grp::after{content:'';position:absolute;inset:0;background:rgba(20,22,42,.55)}
+.card.grp .in{position:relative;z-index:1;height:100%;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.card.grp .k{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--light)}
+.card.grp h4{font-size:34px;line-height:1.2;margin:10px 0 0}
+.card.grp p{color:#D3D8E6}
+.card.grp .rng{font-size:13px;font-weight:700;letter-spacing:.1em;border-top:1px solid rgba(255,255,255,.3);padding-top:16px;margin-top:20px;display:flex;justify-content:space-between}
+.hz-bar{position:relative;margin:44px var(--pad) 0;height:1px;background:var(--line)}
+.hz-bar b{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--navy);transform:scaleX(0);transform-origin:left}
+
+/* alert simulator */
+.sim{position:relative;padding:150px var(--pad) 150px;overflow:hidden}
+.sim-in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,4.5vw,80px);align-items:start}
+.sim .sec-h{margin:16px 0 22px}
+.sim .lead{font-size:16.5px;line-height:1.8;color:#5A6072;max-width:520px}
+.stages{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.stages li{position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 22px;transition:background .4s}
+.stages li::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:2px;background:var(--c);opacity:.25;transition:opacity .4s}
+.stages li .r{display:flex;align-items:baseline;gap:14px}
+.stages li b{font-size:18px;font-weight:800;width:44px;flex:none}
+.stages li .th{font-size:13.5px;color:var(--mute);flex:1}
+.stages li .at{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute)}
+.stages li p{font-size:14px;line-height:1.6;color:#5A6072;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s,margin .5s}
+.stages li.done::before{opacity:1}
+.stages li.done .at{color:var(--ink)}
+.stages li.on{background:rgba(255,255,255,.7)}
+.stages li.on::before{opacity:1}
+.stages li.on p{max-height:80px;opacity:1;margin-top:8px}
+.sim .tools{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:13px;color:var(--mute)}
+.sim .tools .pill{height:42px;padding:0 20px;font-size:14px}
+.room{position:relative;border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 0 0 0 var(--cc,transparent);transition:box-shadow .6s}
+.room.flash{box-shadow:0 0 0 6px var(--cc)}
+.room .ph{position:relative;aspect-ratio:16/9;overflow:hidden}
+.room .ph img{width:100%;height:100%;object-fit:cover}
+.room .ph::after{content:'';position:absolute;inset:0;background:var(--tint,rgba(20,22,42,.2));transition:background .8s}
+.hot{position:absolute;z-index:2;left:83.8%;top:13%;width:6.6%;height:76%}
+.hot .box{position:absolute;inset:0;border:2px solid var(--cc,#1D8E59);border-radius:4px;background:var(--cf,rgba(29,142,89,.15));transition:border-color .5s,background .5s}
+.hot .box::before,.hot .box::after{content:'';position:absolute;inset:-2px;border:2px solid var(--cc,#1D8E59);border-radius:4px;animation:ping var(--sp,2.4s) cubic-bezier(.2,.8,.2,1) infinite;opacity:0}
+.hot .box::after{animation-delay:calc(var(--sp,2.4s)/2)}
+@keyframes ping{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25,1.08)}}
+.hot .tg{position:absolute;right:calc(100% + 12px);top:34%;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.5}
+.hot .tg::after{content:'';position:absolute;right:-12px;top:50%;width:12px;height:1px;background:#fff}
+.hot .tg b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--cc)}
+.room .top{position:absolute;z-index:3;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;padding:9px 16px;border-radius:999px;color:#fff;background:var(--cc);transition:background .5s}
+.clock{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(20,22,42,.6);padding:8px 12px;border-radius:999px}
+.toast{position:absolute;z-index:3;left:18px;bottom:16px;max-width:calc(100% - 44px);background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-size:13.5px;line-height:1.5;display:flex;gap:12px;align-items:center;transform:translateY(16px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.toast.on{transform:none;opacity:1}
+.toast i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.toast b{font-weight:800}
+.chart{padding:18px 22px 20px}
+.chart-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#AEB6CF;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.chart-h .lg{display:flex;gap:16px}
+.chart-h .lg span{display:flex;align-items:center;gap:6px}
+.chart-h .lg i{width:16px;height:0;border-top:2px solid #fff}
+.chart-h .lg i.p{border-top:2px dashed var(--light)}
+.chart canvas{width:100%;height:220px;display:block}
+
+/* live monitor */
+.live{position:relative;background:var(--navy);color:#fff;padding:150px var(--pad);overflow:hidden}
+.live-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;pointer-events:none}
+.live-in .panel{pointer-events:auto}
+.live .lead{font-size:16.5px;line-height:1.8;color:#C3C9DA;max-width:480px;margin-top:22px}
+.panel{background:rgba(32,34,61,.82);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:24px;backdrop-filter:blur(6px)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#AEB6CF;font-weight:600}
+.panel-h .dot{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.panel-h .dot i{width:8px;height:8px;border-radius:50%;background:var(--s1);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.kpi div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+.kpi small{font-size:11.5px;color:#AEB6CF} .kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.panel canvas{width:100%;height:190px;display:block}
+.sites{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.sites span{font-size:11.5px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:6px}
+.sites span i{width:6px;height:6px;border-radius:50%}
+
+/* story */
+.story{padding:140px var(--pad) 180px;display:grid;grid-template-columns:repeat(12,1fr);gap:22px;align-items:start}
+.story .a{grid-column:1/7}.story .b{grid-column:8/13;margin-top:220px}
+.story figure{border-radius:24px;overflow:hidden}
+.story figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story h3{font-size:clamp(26px,2.6vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.25;margin:28px 0 14px}
+.story p{font-size:16px;line-height:1.8;color:#5A6072;max-width:480px}
+[data-reveal]{clip-path:inset(100% 0 0 0)}
+
+/* gallery */
+.gal{padding:40px 0 80px;overflow:hidden}
+.gal .sec-h{padding:0 var(--pad);margin-bottom:56px}
+.row{display:flex;gap:18px;width:max-content;margin-bottom:18px;will-change:transform}
+.row figure{width:clamp(240px,26vw,420px);aspect-ratio:3/2;border-radius:18px;overflow:hidden;flex:none}
+.row img{width:100%;height:100%;object-fit:cover}
+
+/* cta */
+.spacer{height:100vh;position:relative;z-index:0;pointer-events:none}
+.cta{position:sticky;bottom:0;z-index:1;height:100vh;background:var(--ink);color:#fff;overflow:hidden}
+.cta-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);pointer-events:none}
+.cta-in .pill{pointer-events:auto}
+.cta .sym{position:absolute;width:min(70vw,780px);opacity:.06;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta h2{position:relative;font-size:clamp(30px,5.2vw,88px);font-weight:800;letter-spacing:-.045em;line-height:1.2}
+.cta h2 .ch{color:#3A3E5C}
+.cta .pill{margin-top:52px;height:64px;padding:0 38px;font-size:17px;color:#fff}
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;justify-content:space-between;font-size:12.5px;color:#7D84A0;gap:8px 20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hd{height:68px}
+  .hd nav{display:none}
+  .hd .logo{width:101px;height:38px} .hd .logo img{height:38px}
+  .hd .pill{height:38px;padding:0 16px;font-size:13px}
+  .br-m{display:inline}
+  .hero h1{font-size:clamp(38px,10.5vw,64px)}
+  .hero .sub{display:block}
+  .scroll-hint{display:none}
+  .mani p{font-size:clamp(26px,7vw,44px)}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div{padding:32px 0 36px!important;border-right:0;border-bottom:1px solid var(--line)}
+  .nums div:nth-child(odd){padding-right:16px!important}
+  .chap-in{padding:100px var(--pad) 32px}
+  .chap-top{flex-direction:column;gap:22px}
+  .ttl-set{flex:none;width:100%;font-size:12.5vw}
+  .chap-desc{flex:none;width:100%;min-height:230px}
+  .steps{border-radius:16px}
+  .steps div{padding:14px 2px;font-size:11.5px;text-align:center}
+  .steps div small{display:none}
+  .chap-prog{display:none}
+  .hz-head{flex-direction:column;align-items:flex-start;padding:110px var(--pad) 24px;gap:18px}
+  .card{width:78vw;height:min(64vh,500px)}
+  .sim{padding:110px var(--pad)}
+  .sim-in{grid-template-columns:1fr}
+  .hot .tg{font-size:11px;padding:6px 9px} .hot .tg b{font-size:16px}
+  .live{padding:110px var(--pad)}
+  .live-in{grid-template-columns:1fr;gap:40px}
+  .kpi b{font-size:22px}
+  .story{padding:100px var(--pad) 120px;row-gap:70px}
+  .story .a,.story .b{grid-column:1/13;margin-top:0}
+  .cta .pill{height:56px;padding:0 30px;font-size:16px}
+  .foot{flex-direction:column;align-items:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<div class="cur"></div><div class="cur-ring"></div>
 
-<header class="site-header">
-  <div class="container">
-    <a href="index.html" class="brand">
-      <span class="brand-mark"><img src="assets/logo/symbol-mark.svg" alt="TOPEC AI POWERTECH 심볼"></span>
-      <span class="brand-word">
-        <span class="t1">TOPEC <span class="ai">AI</span> <span class="pt">POWERTECH</span></span>
-        <span class="t2">에너지 · AI 토탈 솔루션</span>
-      </span>
-    </a>
-    <nav class="nav-desktop">
-      <a href="index.html">홈</a>
-      <a href="about.html">회사소개</a>
-      <a href="business.html">사업분야</a>
-      <a href="location.html">오시는길</a>
-    </nav>
-    <div class="header-actions">
-      <a href="location.html#contact" class="btn btn-primary">제안 문의</a>
-      <button class="nav-toggle" aria-label="메뉴 열기"><span></span></button>
-    </div>
-  </div>
-  <nav class="nav-mobile">
-    <a href="index.html">홈</a>
-    <a href="about.html">회사소개</a>
-    <a href="business.html">사업분야</a>
-    <a href="location.html">오시는길</a>
-    <a href="location.html#contact">제안 문의</a>
-  </nav>
+<div class="loader" id="loader">
+  <svg viewBox="0 0 86.6 100">
+    <path class="ring" pathLength="1" d="M1.5,50 L1.5,25.75 L43.3,1.5 L85.1,25.75 L85.1,74.25 L43.3,98.5 L1.5,74.25 Z"/>
+    <g transform="translate(43.3 50)">
+      <path class="cf" d="M0,-17 L14.72,-8.5 L0,0 L-14.72,-8.5Z" fill="#4BA0F7"/>
+      <path class="cf" d="M-14.72,-8.5 L0,0 L0,17 L-14.72,8.5Z" fill="#1F7AE5"/>
+      <path class="cf" d="M0,0 L14.72,-8.5 L14.72,8.5 L0,17Z" fill="#0F5ED0"/>
+    </g>
+  </svg>
+  <div class="num"><span id="pct">0</span></div>
+  <div class="cap">ESS TOTALCARE · FOR TOPEC</div>
+</div>
+
+<header class="hd" id="hd">
+  <a href="#top" class="logo" aria-label="토펙에이아이파워텍 홈"><img class="w" src="assets/logo_kr_white.svg" alt=""><img class="c" src="assets/logo_kr_color.svg" alt=""></a>
+  <nav aria-label="주 메뉴"><a href="#about">서비스</a><a href="#solution">솔루션</a><a href="#monitor">관제 데모</a><a href="about.html">회사소개</a><a href="location.html">오시는 길</a></nav>
+  <a class="pill mag" href="location.html#contact">도입 문의 <i></i></a>
+  <details class="mobile-nav"><summary>메뉴</summary><nav aria-label="모바일 메뉴"><a href="#about">서비스</a><a href="#solution">솔루션</a><a href="#monitor">관제 데모</a><a href="about.html">회사소개</a><a href="location.html">오시는 길</a><a href="location.html#contact">도입 문의</a></nav></details>
 </header>
 
-<main>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div>
-        <span class="hero-badge"><span class="dot"></span> <span data-cms="home.heroBadge">2026년 7월 설립 · AI × ESS 전문기업</span></span>
-        <h1><span data-cms="home.heroTitleLine1">안전한 ESS, 똑똑한 AI로</span><br><em data-cms="home.heroTitleEm">완성하는 탄소중립</em></h1>
-        <p class="lead" data-cms="home.heroLead">TOPEC AI POWERTECH는 설계·감리·유지관리를 하나로 묶은 AI 기반 ESS(에너지저장장치) 토탈케어 솔루션으로, 안전하고 효율적인 에너지 인프라를 만듭니다.</p>
-        <div class="hero-actions">
-          <a href="business.html" class="btn btn-primary">사업분야 살펴보기</a>
-          <a href="about.html" class="btn btn-outline on-dark">회사소개</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="glow-card"><img src="assets/logo/symbol-mark-dark.svg" alt="TOPEC AI POWERTECH 심볼"></div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="stat-strip" data-cms-stats="home.stats">
-        <div class="stat-item">
-          <div class="num"><span data-count="618" data-suffix="GWh">0</span></div>
-          <div class="label">2035년 글로벌 ESS 시장 전망</div>
-        </div>
-        <div class="stat-item">
-          <div class="num"><span data-count="10.6" data-suffix="%" data-decimals="1">0</span></div>
-          <div class="label">글로벌 ESS 시장 연평균 성장률</div>
-        </div>
-        <div class="stat-item">
-          <div class="num"><span data-count="2" data-suffix="건">0</span></div>
-          <div class="label">AI ESS 관련 출원 특허</div>
-        </div>
-        <div class="stat-item">
-          <div class="num"><span data-count="3" data-suffix="종">0</span></div>
-          <div class="label">AI ESS 토탈케어 비즈니스 모델</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT STRIP -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2" style="align-items:center; gap:56px;">
-        <div class="reveal">
-          <span class="eyebrow">Company</span>
-          <h2 style="font-size:clamp(24px,3vw,34px); font-weight:800; color:var(--navy-900);">건축·에너지·IT가 융합된<br>ESS 전문기업</h2>
-          <p style="margin-top:18px; color:var(--gray-600); font-size:15.5px;" data-cms="home.aboutBody">
-            주식회사 토펙에이아이파워텍(Topec AI Powertech Co., Ltd.)은 2026년 7월, 공공·업무시설 설계 및 감리 전문기업 토펙엔지니어링 건축사사무소, 토펙 건축사사무소와 건물관리 계열사 TOPEC FM solutions의 역량을 바탕으로 설립된 AI·ESS 전문기업입니다. 건축, 시설관리, 소프트웨어 전문 인력이 결합해 &lsquo;설계–감리–유지관리&rsquo;를 하나로 잇는 ESS 토탈케어 서비스를 제공합니다.
-          </p>
-          <ul class="ceo-bio-list" style="margin-top:24px;" data-cms-list="home.aboutBullets" data-cms-tpl="li">
-            <li>AI 기반 온습도 패턴 분석 및 이상징후 탐지 특허기술 2건 출원</li>
-            <li>모기업의 공공·업무시설 설계·감리 레퍼런스 기반 신뢰성 확보</li>
-            <li>건물관리·ESG·IoT 시설관리 계열사 협업 체계로 운영단계까지 원스톱 대응</li>
-          </ul>
-          <a href="about.html" class="btn btn-outline" style="margin-top:28px;">회사소개 자세히 보기</a>
-        </div>
-        <div class="reveal">
-          <div class="info-grid" style="background:var(--bg-alt); border-radius:var(--radius-lg); padding:32px;">
-            <div class="k">상호</div><div class="v">주식회사 토펙에이아이파워텍<br><span class="note">Topec AI Powertech Co., Ltd.</span></div>
-            <div class="k">설립일</div><div class="v">2026년 7월</div>
-            <div class="k">본점소재지</div><div class="v">서울특별시 강남구</div>
-            <div class="k">대표이사</div><div class="v">강대선</div>
-            <div class="k">핵심사업</div><div class="v">AI 기반 ESS 토탈케어(설계·감리·유지관리)</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Why AI ESS Total Care</span>
-        <h2 data-cms="home.whyTitle">ESS 시장은 커지지만, 안전은 아직 준비되지 않았습니다</h2>
-        <p data-cms="home.whyDesc">최근 5년 6개월간 국내 ESS 화재는 54건. 공공기관 ESS 설치 의무 이행률은 24.2%에 그칩니다. TOPEC AI POWERTECH는 이 공백을 AI와 건축 전문성으로 메웁니다.</p>
-      </div>
-      <div class="pill-row reveal">
-        <span class="pill">🔥 최근 5년 6개월 ESS 화재 <b>54건</b></span>
-        <span class="pill">📉 공공기관 ESS 설치 이행률 <b>24.2%</b></span>
-        <span class="pill">🏢 기존 건축물 ESS실 밀폐성 <b>불완전</b></span>
-        <span class="pill">🧩 설계–감리–유지관리 <b>원스톱 부재</b></span>
-      </div>
-      <div class="grid grid-3" style="margin-top:44px;" data-cms-list="home.whyCards" data-cms-tpl="iconCard">
-        <div class="card reveal">
-          <div class="icon-badge">🛡️</div>
-          <h3>ProAudit AI</h3>
-          <p>BIM 연계 설계검토와 안전인증까지, AI 기반 ESS 전문 감리 서비스로 도입 단계의 리스크를 줄입니다.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-badge">📡</div>
-          <h3>Insight AI</h3>
-          <p>실시간 원격 모니터링과 열화 예측으로 24시간 안심 운영이 가능한 구독형 ESS 관리 서비스입니다.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-badge">🌱</div>
-          <h3>CarbonSuite</h3>
-          <p>탄소중립·RE100 대응까지 아우르는 통합 컨설팅과 탄소저감 인증 패키지를 제공합니다.</p>
-        </div>
-      </div>
-      <div class="center" style="margin-top:40px;">
-        <a href="business.html" class="btn btn-primary">3대 비즈니스 모델 자세히 보기</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PLATFORM / SOLUTION -->
-  <section class="section" id="platform">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Platform &amp; Solution</span>
-        <h2>설계에서 운영까지, 데이터가 끊기지 않는 ESS 플랫폼</h2>
-        <p>AI가 설계한 순간 생성된 공간·설비 데이터를 감리와 운영 관제가 그대로 이어받습니다.</p>
-      </div>
-
-      <div class="sol-grid">
-        <div class="sol-card reveal">
-          <div class="sol-eyebrow">TOPEC AI STUDIO</div>
-          <h3>ESS Design Studio</h3>
-          <div class="sol-sub">AI 설계·감리 자동화</div>
-          <p>주소 입력만으로 부지 분석, 법규 검토, ESS실 배치와 3D 모델까지 자동으로 생성하는 설계 플랫폼입니다.</p>
-          <ul>
-            <li>조례·건축법규 자동 대조 및 전기설계·검사 대상 확인</li>
-            <li>3D 대지모델·배치도·조감도(AI 실사화 렌더링) 자동 생성</li>
-            <li>장비 라이브러리 기반 용량 산정과 24시간 피크 저감 시뮬레이션</li>
-          </ul>
-          <div class="sol-metrics">
-            <div class="sol-metric"><b>3D</b><span>배치·조감 자동 생성</span></div>
-            <div class="sol-metric"><b>40%↓</b><span>설계 검토 공수 (목표)</span></div>
-          </div>
-        </div>
-        <div class="sol-card reveal">
-          <div class="sol-eyebrow">ESS TOTAL CARE</div>
-          <h3>AI 통합 관제 플랫폼</h3>
-          <div class="sol-sub">실시간 모니터링 · 이상탐지 · 구독형 SaaS</div>
-          <p>여러 사업장의 ESS를 한 화면에서 관제하고, AI가 열폭주 전조와 셀 편차를 사전에 탐지해 경보합니다.</p>
-          <ul>
-            <li>사업장 상태를 정상·관심·주의·경계·위험 5단계로 분류</li>
-            <li>SOC·온도·경보를 아우르는 통합 대시보드와 전국 관제 지도</li>
-            <li>디지털 트윈(BIM 연동 3D 열분포)과 AI 화재 위험 예측</li>
-          </ul>
-          <div class="sol-metrics">
-            <div class="sol-metric"><b>24/365</b><span>실시간 감시</span></div>
-            <div class="sol-metric"><b>5단계</b><span>위험도 분류</span></div>
-          </div>
-        </div>
-      </div>
-      <p class="note reveal" style="margin-top:18px;">※ 현재 개발·검증 중인 프로토타입 기준이며, 정식 서비스 오픈 시 기능과 화면은 변경될 수 있습니다.</p>
-
-      <div class="divider"></div>
-
-      <div class="section-head reveal" style="margin-bottom:24px;">
-        <span class="eyebrow">Data Chain</span>
-        <h2 style="font-size:clamp(22px,2.6vw,30px);">설계 → 감리 → 운영 → 확장, 하나의 데이터 체인</h2>
-      </div>
-      <div class="chain reveal">
-        <div class="chain-node">
-          <div class="chain-dot">1</div>
-          <h4>Design AI</h4>
-          <div class="c-tag">AI 설계 자동화</div>
-          <p>부지분석·법규검토부터 배치·3D 모델까지 자동 생성</p>
-        </div>
-        <div class="chain-node">
-          <div class="chain-dot">2</div>
-          <h4>ProAudit AI</h4>
-          <div class="c-tag">전문 감리 &amp; 안전인증</div>
-          <p>예비조사 → 설계검토 → 설치감리 → 성능시험 4단계</p>
-        </div>
-        <div class="chain-node">
-          <div class="chain-dot">3</div>
-          <h4>Insight AI</h4>
-          <div class="c-tag">구독형 운영 관제</div>
-          <p>실시간 모니터링·이상탐지·화재 사전예측</p>
-        </div>
-        <div class="chain-node">
-          <div class="chain-dot">4</div>
-          <h4>CarbonSuite</h4>
-          <div class="c-tag">ESG·탄소중립</div>
-          <p>탄소저감 정량화와 RE100·ESG 공시 대응 지원</p>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="tech-grid">
-        <div class="tech-card reveal">
-          <div class="t-no">PATENT 01 · 출원 10-2025-0192757</div>
-          <h3>AI 온습도 패턴 분석·예측</h3>
-          <p>기상·사용패턴·운영이력 등 다변량 데이터를 학습해 설치환경 위험을 예측하고, 비전기적 환경제어로 기존 건축물의 밀폐 불완전 문제를 해결합니다.</p>
-          <span class="t-kpi">24시간 내 환경변화 예측 정확도 95% (목표)</span>
-        </div>
-        <div class="tech-card reveal">
-          <div class="t-no">PATENT 02 · 출원 10-2025-0192756</div>
-          <h3>이상징후 탐지·예측 유지보수</h3>
-          <p>복수의 AI 모델 앙상블로 ESS 고장 징후를 사전 탐지하고, 화재·폭발 위험을 5단계로 분류해 즉시 경보합니다.</p>
-          <span class="t-kpi">유지보수비 30% 절감 (목표)</span>
-        </div>
-      </div>
-
-      <div class="center" style="margin-top:40px;">
-        <a href="business.html" class="btn btn-primary">사업분야 자세히 보기</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CEO teaser -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2" style="align-items:center; gap:56px;">
-        <div class="reveal" style="order:2;">
-          <span class="eyebrow">CEO Message</span>
-          <p class="ceo-quote" data-cms-nl2br="home.ceoQuote">경영·투자·기술이 만나는 지점에서,<br>ESS 안전의 새로운 기준을 만들겠습니다.</p>
-          <p style="color:var(--gray-600); font-size:15px;" data-cms="home.ceoDesc">대표이사 강대선 — 경영학 박사, 한국벤처투자(KVIC) 본부장, 팍스넷(주)·한일오닉스(주) 대표이사를 역임한 전문 경영인으로, TOPEC AI POWERTECH의 사업 전략과 투자 유치를 총괄합니다.</p>
-          <a href="about.html#ceo" class="btn btn-outline" style="margin-top:24px;">대표이사 소개 보기</a>
-        </div>
-        <div class="reveal" style="order:1;">
-          <div class="ceo-photo" style="max-width:340px;">
-            <img src="assets/img/ceo-kangdaeseon.jpg" alt="강대선 대표이사" style="width:100%; height:100%; object-fit:cover;" data-cms-src="about.ceo.photo">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="cta-band reveal">
-        <div>
-          <h3>회사 방문 또는 사업 제휴를 원하시나요?</h3>
-          <p>오시는 길 안내와 제안 문의 창구를 확인해 보세요.</p>
-        </div>
-        <div class="cta-actions">
-          <a href="location.html" class="btn btn-white">오시는 길</a>
-          <a href="location.html#contact" class="btn btn-outline on-dark">제안 문의하기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/logo/symbol-mark-dark.svg" alt="TOPEC AI POWERTECH">
-          <span class="name">TOPEC AI POWERTECH</span>
-        </div>
-        <p class="footer-desc">AI와 에너지 기술을 결합한 ESS 토탈케어 솔루션으로 안전하고 효율적인 탄소중립 사회 실현에 기여합니다.</p>
-      </div>
-      <div class="footer-col">
-        <h5>회사</h5>
-        <ul>
-          <li><a href="about.html">회사소개</a></li>
-          <li><a href="about.html#ceo">대표이사 소개</a></li>
-          <li><a href="business.html">사업분야</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>안내</h5>
-        <ul>
-          <li><a href="location.html">오시는 길</a></li>
-          <li><a href="location.html#contact">제안 문의</a></li>
-          <li><a href="privacy.html">개인정보처리방침</a></li>
-          <li><a href="terms.html">서비스 이용약관</a></li>
-          <li><a href="mailto:minjae.kim@topec.co.kr" data-cms="site.email">minjae.kim@topec.co.kr</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> TOPEC AI POWERTECH Co., Ltd. All rights reserved.</span>
-      <span><span data-cms="site.addressLine1">서울특별시 강남구 삼성로95길 6</span>, <span data-cms="site.addressLine2">토펙삼성빌딩</span></span>
+<section class="hero" id="top">
+  <div class="hero-media"><img src="img/w01.jpg" alt=""></div>
+  <div class="hero-in">
+    <div class="eyebrow" style="color:#9CC6FA;opacity:0" id="heroEy">AI ESS SAFETY PLATFORM</div>
+    <h1><span class="line"><span>건물 속 에너지를,</span></span><span class="line"><span>처음부터 끝까지.</span></span></h1>
+    <div class="sub">
+      <p>설계·감리부터 24시간 관제, AI 위험 예측, 운영 리포트까지. ESS 토탈케어가 건물 ESS의 전 생애를 하나의 플랫폼에서 책임집니다.</p>
+      <div class="scroll-hint"><b></b>SCROLL</div>
     </div>
   </div>
-</footer>
+</section>
 
-<script src="js/cms-loader.js"></script>
-<script src="js/main.js"></script>
+<div class="main">
+
+<section class="mani" id="about">
+  <div class="mani-in">
+    <canvas class="honey" data-honey="light" data-cubes="9"></canvas>
+    <div class="mani-tx">
+      <div class="eyebrow" data-avoid>WHY ESS TOTALCARE</div>
+      <p id="maniTxt" data-avoid>공공 건물의 ESS는 늘어나지만, 안전은 설치하는 날 끝나지 않습니다. 우리는 설계 단계의 감리부터 설치 후의 모든 순간까지, 보이지 않던 위험을 먼저 봅니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="numsec">
+  <canvas class="honey" data-honey="light" data-cubes="0"></canvas>
+  <div class="nums">
+    <div><b data-count="4">0<small>단계</small></b><span>예비조사부터 성능시험까지<br>ESS 설치 감리 체계</span></div>
+    <div><b data-count="5">0<small>단계</small></b><span>정상·관심·주의·경계·위험<br>이상징후 심각도 분류</span></div>
+    <div><b data-count="24">0<small>시간</small></b><span>온도·습도·SOC<br>실시간 무중단 관제</span></div>
+    <div><b data-count="3">0<small>솔루션</small></b><span>감리·관제·리포트를<br>하나의 플랫폼으로</span></div>
+  </div>
+</section>
+
+<section class="chap" id="solution">
+  <div class="bg"><img src="img/w03.jpg" alt=""></div>
+  <div class="bg"><img src="img/w05.jpg" alt=""></div>
+  <div class="bg"><img src="img/w06.jpg" alt=""></div>
+  <div class="chap-in">
+    <div class="chap-top">
+      <div class="ttl-set">
+        <div class="ttl on"><span class="o">ProAudit AI</span><span class="f">ProAudit AI</span></div>
+        <div class="ttl"><span class="o">Insight AI</span><span class="f">Insight AI</span></div>
+        <div class="ttl"><span class="o">CarbonSuite</span><span class="f">CarbonSuite</span></div>
+      </div>
+      <div class="chap-desc">
+        <div><div class="k">01 · 설계·감리</div><h3>설치 전, 위험을 설계에서 지웁니다</h3><p>예비조사·설계검토·설치 및 안전감리·성능시험의 4단계 감리를 한 화면에서 관리합니다. 도면 간섭과 설계변경을 추적하고, 도입 효과와 투자 회수 기간을 시뮬레이션합니다.</p></div>
+        <div><div class="k">02 · 관제·예측</div><h3>설치 후, 24시간 먼저 봅니다</h3><p>전국 사업장의 ESS실 온도·습도·SOC를 실시간으로 모니터링하고, 이상징후를 5단계로 분류합니다. AI가 열폭주 위험을 예측해 점검 시점을 먼저 알려드립니다.</p></div>
+        <div><div class="k">03 · 운영 리포트</div><h3>운영의 모든 기록을 남깁니다</h3><p>충·방전 스케줄과 유지보수 예측, 탄소저감 효과를 리포트로 정리합니다. 경보 기준값 변경은 누가, 언제, 무엇을 바꿨는지 이력으로 관리합니다.</p></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div><small>STEP 01</small>설계 검토</div><div><small>STEP 02</small>설치 감리</div><div><small>STEP 03</small>실시간 관제</div><div><small>STEP 04</small>AI 위험 예측</div><div><small>STEP 05</small>운영 리포트</div>
+    </div>
+  </div>
+  <div class="chap-prog"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</section>
+
+<section class="hz" id="feature">
+  <div class="hz-head">
+    <h2 class="sec-h"><span class="line"><span>10개의 화면,</span></span><span class="line"><span>하나의 흐름.</span></span></h2>
+    <p>감리 현장부터 관제실, 경영 보고까지. 필요한 사람이 필요한 정보를 같은 기준으로 봅니다.</p>
+  </div>
+  <div class="hz-pin">
+    <canvas class="honey" data-honey="light" data-cubes="6"></canvas>
+    <div class="hz-track">
+      <div class="card grp"><img src="img/w08.jpg" alt=""><div class="in"><div><div class="k">INSIGHT AI</div><h4>설치 후,<br>관제·예측</h4></div><div><p>ESS실을 24시간 지켜보고, 위험을 먼저 알리는 다섯 개의 화면입니다.</p><div class="rng"><span>01 — 05</span><span>관제실·운영자</span></div></div></div></div>
+      <div class="card"><div class="no">01</div><span class="tag">Insight</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h4>전국 사업장 지도</h4><p>모든 사업장의 상태를 지도 위에서 한눈에. 경보가 난 곳부터 보입니다.</p></div></div>
+      <div class="card"><div class="no">02</div><span class="tag">Insight</span><svg class="ic" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg><div><h4>ESS실 모니터링</h4><p>온도·습도·SOC를 실시간 그래프로. 기준을 넘는 순간을 놓치지 않습니다.</p></div></div>
+      <div class="card"><div class="no">03</div><span class="tag">Insight</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19zM12 10v4M12 17h.01"/></svg><div><h4>5단계 이상징후</h4><p>정상부터 위험까지 다섯 단계. 단계마다 정해진 조치가 함께 안내됩니다.</p></div></div>
+      <div class="card"><div class="no">04</div><span class="tag">Insight</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16l4-5 3 3 5-6"/></svg><div><h4>열폭주 예측</h4><p>추세를 학습한 AI가 위험이 커지기 전에 점검 시점을 먼저 알립니다.</p></div></div>
+      <div class="card"><div class="no">05</div><span class="tag">Insight</span><svg class="ic" viewBox="0 0 24 24"><path d="M2 21h20M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg><div><h4>디지털 트윈</h4><p>건물 단면 위에 ESS실 위치와 열 분포를 겹쳐 현장처럼 봅니다.</p></div></div>
+      <div class="card grp"><img src="img/w03.jpg" alt=""><div class="in"><div><div class="k">PROAUDIT AI</div><h4>설치 전,<br>설계·감리</h4></div><div><p>도면 단계에서 위험을 걸러내고, 도입 효과를 미리 계산하는 화면입니다.</p><div class="rng"><span>06 — 07</span><span>감리자·발주처</span></div></div></div></div>
+      <div class="card"><div class="no">06</div><span class="tag">ProAudit</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><div><h4>4단계 감리</h4><p>단계별 점검 결과와 제출 문서, 도면 간섭, 설계변경을 한 곳에서.</p></div></div>
+      <div class="card"><div class="no">07</div><span class="tag">ProAudit</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21.5 11v2M7 10v4M11 10v4"/></svg><div><h4>도입 시뮬레이션</h4><p>용량과 요금제에 따른 전기료 절감, 투자 회수 기간을 미리 계산합니다.</p></div></div>
+      <div class="card grp"><img src="img/w06.jpg" alt=""><div class="in"><div><div class="k">CARBONSUITE</div><h4>운영 중,<br>리포트</h4></div><div><p>운영 성과와 탄소저감 효과를 기록하고 보고서로 남기는 화면입니다.</p><div class="rng"><span>08 — 10</span><span>운영사·경영진</span></div></div></div></div>
+      <div class="card"><div class="no">08</div><span class="tag">Carbon</span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h4>충·방전 스케줄</h4><p>요금 시간대에 맞춘 운영 계획과 유지보수 예측을 함께 관리합니다.</p></div></div>
+      <div class="card"><div class="no">09</div><span class="tag">Carbon</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg><div><h4>탄소저감 리포트</h4><p>운영 성과와 탄소저감 효과를 보고용 PDF로 바로 정리합니다.</p></div></div>
+      <div class="card"><div class="no">10</div><span class="tag">Carbon</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg><div><h4>기준값 변경 이력</h4><p>경보 기준을 누가, 언제, 무엇으로 바꿨는지 모두 기록합니다.</p></div></div>
+    </div>
+    <div class="hz-bar"><b></b></div>
+  </div>
+</section>
+
+<section class="sim" id="alert">
+  <div class="sim-in">
+    <div data-avoid>
+      <div class="eyebrow">5-LEVEL ALERT</div>
+      <h2 class="sec-h"><span class="line"><span>위험은 한 번에</span></span><span class="line"><span>오지 않습니다.</span></span></h2>
+      <p class="lead">ESS실 온도가 오르는 48분을 16초로 줄였습니다. 단계가 바뀌는 순간마다 무엇이 기록되고, 누구에게 알림이 가는지 확인해 보세요.</p>
+      <ol class="stages" id="stages">
+        <li style="--c:var(--s1)"><div class="r"><b>정상</b><span class="th">28°C 미만</span><span class="at">--:--</span></div><p>모든 지표가 기준 범위 안에 있습니다.</p></li>
+        <li style="--c:var(--s2)"><div class="r"><b>관심</b><span class="th">28°C 이상</span><span class="at">--:--</span></div><p>상승 추세를 감지해 관제 화면에 표시합니다.</p></li>
+        <li style="--c:var(--s3)"><div class="r"><b>주의</b><span class="th">35°C 이상</span><span class="at">--:--</span></div><p>담당자에게 알림을 보내고 현장 점검을 권고합니다.</p></li>
+        <li style="--c:var(--s4)"><div class="r"><b>경계</b><span class="th">42°C 이상</span><span class="at">--:--</span></div><p>충·방전을 제한하고 즉시 점검을 요청합니다.</p></li>
+        <li style="--c:var(--s5)"><div class="r"><b>위험</b><span class="th">50°C 이상</span><span class="at">--:--</span></div><p>운전을 정지하고 비상 대응 절차를 시작합니다.</p></li>
+      </ol>
+      <div class="tools"><button class="pill" id="replay">처음부터 다시 <i></i></button><span>시뮬레이션 예시입니다. 현장 기준값은 설비에 따라 설정합니다.</span></div>
+    </div>
+    <div class="room" id="room" data-avoid>
+      <div class="ph">
+        <img src="img/s01.jpg" alt="ESS실 내부">
+        <div class="toast" id="toast"><i></i><span id="toastT"></span></div>
+        <div class="hot" id="hot"><div class="box"></div><div class="tg">B1 ESS실 · 랙 03<b id="hT">24.0°C</b></div></div>
+      </div>
+      <div class="top"><span class="badge" id="badge">정상</span><span class="clock" id="clk">14:00</span></div>
+      <div class="chart">
+        <div class="chart-h"><span>랙 03 온도 추이</span><span class="lg"><span><i></i>실측</span><span><i class="p"></i>AI 예측</span></span></div>
+        <canvas id="tchart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="live" id="monitor">
+  <canvas class="honey" data-honey="dark" data-cubes="0" data-sites="1"></canvas>
+  <div class="live-in">
+    <div>
+      <div class="eyebrow" style="color:var(--light)">INSIGHT AI · DEMO</div>
+      <h2 class="sec-h" style="margin-top:16px"><span class="line"><span>전국의 ESS실을</span></span><span class="line"><span>하나의 화면으로.</span></span></h2>
+      <p class="lead">여러 사업장을 한 화면에서 확인하는 통합관제 데모입니다. 화면에 표시되는 사업장과 수치는 예시입니다.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span class="dot"><i></i>데모 · 통합관제</span><span id="clock">--:--:--</span></div>
+      <div class="kpi"><div><small>평균 온도</small><b id="kT">24.1°</b></div><div><small>평균 SOC</small><b id="kS">68%</b></div><div><small>관제 사업장</small><b id="kN">128</b></div></div>
+      <canvas id="chart"></canvas>
+      <div class="sites" id="sites"></div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="a">
+    <figure><img data-reveal src="img/p02.jpg" alt=""></figure>
+    <h3>건축 설계·감리의<br>현장 경험 위에서</h3>
+    <p>ESS 토탈케어는 오랜 기간 건축 설계와 종합감리를 해 온 TOPEC의 현장 경험 위에서 만들어졌습니다. 건물을 아는 회사가 건물 속 에너지를 지킵니다.</p>
+  </div>
+  <div class="b">
+    <figure><img data-reveal src="img/w07.jpg" alt=""></figure>
+    <h3>보이는 안전,<br>기록되는 신뢰</h3>
+    <p>감리 문서부터 관제 이력, 운영 리포트까지 모든 기록이 하나의 기준으로 남습니다. 발주처와 운영자, 감리자가 같은 화면을 봅니다.</p>
+  </div>
+</section>
+
+<section class="gal">
+  <h2 class="sec-h"><span class="line"><span>현장에서 관제실까지</span></span></h2>
+  <div class="row" id="row1"></div>
+  <div class="row" id="row2"></div>
+</section>
+
+<section class="corporate" aria-labelledby="company-title">
+  <div>
+    <div class="eyebrow">COMPANY</div>
+    <h2 id="company-title">토펙에이아이파워텍</h2>
+    <p>2026년 7월 설립된 AI·ESS 전문기업입니다. 건축 설계, 감리, 시설관리, 소프트웨어 전문 인력이 함께 ESS의 도입부터 운영까지 지원합니다.</p>
+    <div class="corporate-links"><a class="pill" href="about.html">회사소개</a><a class="pill" href="about.html#organization">조직도</a></div>
+  </div>
+  <div class="company-ceo">
+    <img src="assets/img/ceo-kangdaeseon.jpg" alt="강대선 대표이사" loading="lazy">
+    <div><h3>강대선 대표이사</h3><p>한국벤처투자(KVIC) 본부장과 팍스넷·한일오닉스 대표이사를 역임했으며, 사업 전략과 투자 유치를 맡고 있습니다.</p><a href="about.html#ceo">대표이사 소개 보기</a></div>
+  </div>
+</section>
+<section class="corporate corporate-location" aria-labelledby="location-title">
+  <div><div class="eyebrow">LOCATION</div><h2 id="location-title">오시는 길</h2><p>서울특별시 강남구 삼성로95길 6, 토펙삼성빌딩</p><p>지하철 2호선 삼성역 · 9호선 봉은사역 인근</p></div>
+  <div class="corporate-links"><a class="pill" href="location.html">지도 및 교통 안내</a><a class="pill" href="mailto:minjae.kim@topec.co.kr">이메일 문의</a></div>
+</section>
+</div><!-- /main -->
+
+<div class="spacer"></div>
+<section class="cta" id="contact">
+  <img class="sym" src="assets/symbol_white_mono.svg" alt="">
+  <div class="cta-in">
+    <h2 id="ctaTxt" data-avoid>건물 속 에너지의 시작과 끝,<br>ESS 토탈케어가 함께합니다.</h2>
+    <a class="pill mag" data-avoid href="location.html#contact">도입 상담 신청 <i></i></a>
+  </div>
+  <footer class="foot"><span>주식회사 토펙에이아이파워텍 · 서울특별시 강남구 삼성로95길 6</span><span class="foot-links"><a href="privacy.html">개인정보처리방침</a><a href="terms.html">서비스 이용약관</a></span><span>© 2026 TOPEC AI Powertech Co., Ltd.</span></footer>
+</section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const S = ['#1D8E59', '#7CA72E', '#DFA300', '#E7742E', '#D54545'];
+const mob = () => innerWidth <= 900;
+
+/* smooth scroll */
+const lenis = new Lenis({ lerp: .085, smoothWheel: true });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+lenis.stop();
+$('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
+  const destination = anchor.getAttribute('href');
+  if (!document.querySelector(destination)) return;
+  event.preventDefault();
+  anchor.closest('details')?.removeAttribute('open');
+  history.pushState(null, '', destination === '#top' ? location.pathname : destination);
+  lenis.scrollTo(destination, { duration: 1.25, offset: -76 });
+}));
+
+function split(el, cls = 'ch') {
+  el.innerHTML = el.innerHTML.split(/(<br\s*\/?>)/).map(p => p.startsWith('<br') ? p :
+    p.split(' ').map(w => `<span style="white-space:nowrap">${[...w].map(c => `<span class="${cls}">${c}</span>`).join('')}</span>`).join(' ')).join('');
+  return [...el.querySelectorAll('.' + cls)];
+}
+
+/* ── honeycomb motif (brand BS.11): hover glow, click ripple, cubes ── */
+const MX = { x: -1e4, y: -1e4 };
+addEventListener('pointermove', e => { MX.x = e.clientX; MX.y = e.clientY; });
+const honeys = [];
+function cube(cx, x, y, s, a) {
+  const h = s * .866;
+  cx.globalAlpha = a;
+  cx.fillStyle = '#4BA0F7'; cx.beginPath(); cx.moveTo(x, y - s); cx.lineTo(x + h, y - s / 2); cx.lineTo(x, y); cx.lineTo(x - h, y - s / 2); cx.fill();
+  cx.fillStyle = '#1F7AE5'; cx.beginPath(); cx.moveTo(x - h, y - s / 2); cx.lineTo(x, y); cx.lineTo(x, y + s); cx.lineTo(x - h, y + s / 2); cx.fill();
+  cx.fillStyle = '#0F5ED0'; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + h, y - s / 2); cx.lineTo(x + h, y + s / 2); cx.lineTo(x, y + s); cx.fill();
+  cx.globalAlpha = 1;
+}
+$$('canvas.honey').forEach(cv => {
+  const dark = cv.dataset.honey === 'dark', nC = +(cv.dataset.cubes || 0), sites = !!cv.dataset.sites, base = +(cv.dataset.alpha || 1);
+  const cx = cv.getContext('2d'), dpr = Math.min(1.5, devicePixelRatio);
+  const H = { cv, reveal: nC ? 0 : 1, vis: false, ripples: [] };
+  let W, Hh, cells = [], R;
+  function size() {
+    W = cv.clientWidth; Hh = cv.clientHeight; if (!W || !Hh) return;
+    cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = mob() ? 28 : 40; const w = R * Math.sqrt(3); cells = [];
+    for (let j = -1; j * R * 1.5 < Hh + R * 2; j++) for (let i = -1; i * w < W + w; i++)
+      cells.push({ x: i * w + (j & 1) * w / 2, y: j * R * 1.5, a: 0 });
+    const cr = cv.getBoundingClientRect(), av = [...cv.parentElement.querySelectorAll('[data-avoid]')].map(e => { const b = e.getBoundingClientRect(); return [b.left - cr.left - R, b.top - cr.top - R, b.right - cr.left + R, b.bottom - cr.top + R]; });
+    const pool = cells.filter(c => c.x > R && c.x < W - R && c.y > R && c.y < Hh - R && !av.some(a => c.x > a[0] && c.x < a[2] && c.y > a[1] && c.y < a[3])).sort(() => Math.random() - .5);
+    pool.slice(0, nC).forEach((c, k) => { c.cube = k + 1; c.ph = Math.random() * 6; });
+    if (sites) pool.slice(0, Math.round(pool.length * .09)).forEach(c => { c.site = Math.random() < .08 ? 2 : Math.random() < .15 ? 1 : 0; c.ph = Math.random() * 6; });
+  }
+  function hex(x, y, r) { cx.beginPath(); for (let k = 0; k < 6; k++) { const an = Math.PI / 3 * k - Math.PI / 2; cx.lineTo(x + r * Math.cos(an), y + r * Math.sin(an)); } cx.closePath(); }
+  H.draw = t => {
+    if (!W) return; cx.clearRect(0, 0, W, Hh);
+    const r = cv.getBoundingClientRect(), mx = MX.x - r.left, my = MX.y - r.top;
+    H.ripples = H.ripples.filter(p => t - p.t < 1600);
+    for (const c of cells) {
+      const d = Math.hypot(c.x - mx, c.y - my); let tg = d < 190 ? 1 - d / 190 : 0;
+      for (const p of H.ripples) { const rr = (t - p.t) * .7, dd = Math.abs(Math.hypot(c.x - p.x, c.y - p.y) - rr); if (dd < R) tg = Math.max(tg, (1 - dd / R) * (1 - (t - p.t) / 1600)); }
+      c.a += (tg - c.a) * .1;
+      hex(c.x, c.y, R);
+      cx.lineWidth = 1;
+      cx.strokeStyle = dark ? `rgba(${48 + c.a * 27},${53 + c.a * 107},${90 + c.a * 157},${(.75 + c.a * .25) * base})` : `rgba(${225 - c.a * 150},${230 - c.a * 70},${239},${.9 + c.a * .1})`;
+      cx.stroke();
+      if (c.a > .02) { cx.fillStyle = `rgba(31,122,229,${c.a * (dark ? .22 : .08)})`; cx.fill(); }
+      if (c.cube && c.cube / nC <= H.reveal + 1e-6) {
+        const k = Math.min(1, (H.reveal * nC - c.cube + 1) * 1.5), bob = Math.sin(t / 900 + c.ph) * 3;
+        cube(cx, c.x, c.y + bob, R * .34 * (k < 1 ? k : 1) * (1 + c.a * .35), dark ? .9 : 1);
+      }
+      if (c.site !== undefined) { const p = (Math.sin(t / 600 + c.ph) + 1) / 2; cx.beginPath(); cx.arc(c.x, c.y, 3 + p * 2, 0, 7); cx.fillStyle = S[c.site]; cx.globalAlpha = .6 + p * .4; cx.fill(); cx.globalAlpha = 1; }
+    }
+  };
+  const host = cv.parentElement;
+  host.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); H.ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); });
+  new IntersectionObserver(([e]) => { H.vis = e.isIntersecting; if (H.vis && nC && cv.dataset.honey && !H.scrub) gsap.to(H, { reveal: 1, duration: 2.2, ease: 'power2.out' }); }).observe(cv);
+  size(); addEventListener('resize', size); H.size = size; cv._h = H; honeys.push(H);
+});
+(function loop(t) { honeys.forEach(h => h.vis && h.draw(t)); requestAnimationFrame(loop); })(0);
+
+/* preloader */
+(function load() {
+  const ring = $('.loader .ring'), o = { v: 0 };
+  gsap.set(ring, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set('.loader .cf', { scale: 0, transformOrigin: '0 0' });
+  gsap.timeline({ onComplete: intro })
+    .to(ring, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' })
+    .to(o, { v: 100, duration: 1.8, ease: 'power1.inOut', onUpdate: () => $('#pct').textContent = Math.round(o.v) }, 0)
+    .to('.loader .cf', { scale: 1, duration: .6, stagger: .12, ease: 'back.out(2)' }, .9)
+    .to(ring, { strokeWidth: 13, duration: .5, ease: 'power2.out' }, 1.3)
+    .to('#loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 2.2)
+    .set('#loader', { display: 'none' });
+})();
+function intro() {
+  lenis.start();
+  gsap.timeline()
+    .to('.hero-media img', { scale: 1.06, duration: 2.4, ease: 'expo.out' })
+    .to('.hero .line>span', { y: 0, duration: 1.3, stagger: .12, ease: 'expo.out' }, 0)
+    .to('#heroEy', { opacity: 1, duration: .8 }, .3)
+    .to('.hero .sub p, .scroll-hint', { opacity: 1, duration: 1, stagger: .1 }, .6);
+}
+
+/* hero: mouse parallax + shrink on scroll */
+const heroBox = $('.hero');
+heroBox.addEventListener('pointermove', e => {
+  const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+  gsap.to('.hero-media img', { x: nx * -30, y: ny * -20, duration: 1.2, ease: 'power3.out' });
+  gsap.to('.hero-in', { x: nx * 14, duration: 1.2, ease: 'power3.out' });
+});
+gsap.set('.hero-media', { clipPath: 'inset(0% 0% 0% 0% round 0px)' });
+gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+  .to('.hero-media', { clipPath: 'inset(7% 5% 7% 5% round 36px)', ease: 'none' }, 0)
+  .to('.hero-in', { yPercent: -40, opacity: 0, ease: 'none' }, 0);
+
+/* header */
+let last = 0;
+lenis.on('scroll', ({ scroll }) => {
+  const hd = $('#hd');
+  hd.classList.toggle('hide', scroll > last && scroll > 200);
+  const dark = ['.hero', '.chap', '.live', '.cta'].some(s => { const r = $(s).getBoundingClientRect(); return r.top < 42 && r.bottom > 42; });
+  hd.classList.toggle('solid', scroll > 40 && !dark);
+  last = scroll;
+});
+
+/* section title reveal */
+$$('.sec-h').forEach(h => gsap.to(h.querySelectorAll('.line>span'), { y: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+
+/* manifesto: chars fill, cubes appear with it */
+const mchars = split($('#maniTxt')), maniH = $('.mani canvas')._h; maniH.scrub = true;
+gsap.to(mchars, { color: '#20223D', stagger: .1, ease: 'none', scrollTrigger: { trigger: '.mani', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => maniH.reveal = s.progress } });
+
+/* counters */
+$$('[data-count]').forEach(b => {
+  const n = +b.dataset.count, unit = b.querySelector('small').outerHTML, o = { v: 0 };
+  ScrollTrigger.create({ trigger: b, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: n, duration: 1.8, ease: 'expo.out', onUpdate: () => b.innerHTML = Math.round(o.v) + unit }) });
+});
+
+/* chapters */
+(function chapters() {
+  const ttls = $$('.chap .ttl'), bgs = $$('.chap .bg'), descs = $$('.chap-desc>div'), steps = $$('.steps div'), bars = $$('.chap-prog b');
+  ttls.forEach(t => split(t.querySelector('.f'), 'c'));
+  const stepOf = [[0, 1], [2, 3], [4]];
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.chap', start: 'top top', end: '+=360%', pin: true, scrub: .6,
+    onUpdate: s => {
+      const i = Math.min(2, Math.floor(s.progress * 3 * .999)), sub = (s.progress * 3) % 1;
+      ttls.forEach((t, k) => t.classList.toggle('on', k === i));
+      steps.forEach((st, k) => st.classList.toggle('on', stepOf[i].includes(k) && (stepOf[i].length === 1 || (k === stepOf[i][0] ? sub < .5 : sub >= .5))));
+    } } });
+  steps[0].classList.add('on');
+  for (let i = 0; i < 3; i++) {
+    tl.to(ttls[i].querySelectorAll('.f .c'), { opacity: 1, stagger: .04, duration: .3, ease: 'none' }, i).to(bars[i], { scaleY: 1, duration: 1, ease: 'none' }, i);
+    if (i) tl.to(bgs[i], { opacity: 1, duration: .25 }, i - .12).to(descs[i - 1], { opacity: 0, y: -20, duration: .15 }, i - .12).to(descs[i], { opacity: 1, y: 0, duration: .2 }, i - .02);
+  }
+  bgs.forEach(b => gsap.to(b, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.chap', start: 'top top', end: '+=360%', scrub: true } }));
+})();
+
+/* horizontal features */
+(function hz() {
+  const track = $('.hz-track'), dist = () => track.scrollWidth - innerWidth;
+  gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hz-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, onUpdate: s => gsap.set('.hz-bar b', { scaleX: s.progress }) } });
+  gsap.from('.card', { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '.hz-pin', start: 'top 75%' } });
+})();
+
+/* ── 5-level alert: auto-play, thresholds marked on chart ── */
+(function alertSim() {
+  const TH = [28, 35, 42, 50], LV = ['정상', '관심', '주의', '경계', '위험'];
+  const ACT = ['모든 지표가 기준 범위 안입니다.', '상승 추세 감지 — 관제 화면에 표시', '담당자 알림 발송 — 현장 점검 권고', '충·방전 제한 — 즉시 점검 요청', '운전 정지 — 비상 대응 절차 시작'];
+  const MIN = 48, DUR = 16, AHEAD = 8;
+  const T = m => 24 + 32 * Math.pow(m / MIN, 1.9) + .45 * Math.sin(m * 1.1) + .3 * Math.sin(m * 2.7);
+  const lvOf = v => TH.filter(x => v >= x).length;
+  const cross = (f, th) => { for (let m = 0; m <= MIN; m += .05) if (f(m) >= th) return m; return null; };
+  const actual = TH.map(th => cross(T, th));
+  const pred = TH.map(th => { const m = cross(T, th); return m == null ? null : Math.max(0, m - AHEAD * .7); }); // AI가 실측보다 앞서 경고
+  const hh = m => { const t = 14 * 60 + Math.floor(m); return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+  const cv = $('#tchart'), cx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio);
+  const lis = $$('#stages li'), room = $('#room'), toast = $('#toast');
+  let m = 0, lv = -1, playing = false, hold = 0, shownPred = 0;
+  function size() { cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  function note(c, html) { room.style.setProperty('--cc', c); $('#toastT').innerHTML = html; toast.classList.remove('on'); void toast.offsetWidth; toast.classList.add('on'); }
+  function setLv(i) {
+    if (i === lv) return; lv = i; const c = S[i];
+    room.style.setProperty('--cc', c);
+    room.style.setProperty('--cf', c + '2E');
+    room.style.setProperty('--sp', (2.6 - i * .45) + 's');
+    room.style.setProperty('--tint', i >= 3 ? `rgba(${i === 4 ? '120,20,20' : '110,50,10'},.32)` : 'rgba(20,22,42,.2)');
+    $('#badge').textContent = LV[i];
+    lis.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k <= i); if (k > i) li.querySelector('.at').textContent = '--:--'; });
+    if (i > 0) { lis[i].querySelector('.at').textContent = hh(m); note(c, `<b>${hh(m)} · ${LV[i]} 단계 진입</b>&nbsp;— ${ACT[i]}`); room.classList.add('flash'); setTimeout(() => room.classList.remove('flash'), 700); }
+    else lis[0].querySelector('.at').textContent = '14:00';
+  }
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, L = 34, Rr = 8, top = 6, bot = 20, lo = 20, hi = 60;
+    const X = mm => L + (mm / MIN) * (w - L - Rr), Y = v => top + (1 - (v - lo) / (hi - lo)) * (h - top - bot);
+    cx.clearRect(0, 0, w, h);
+    const bands = [lo, ...TH, hi];
+    for (let i = 0; i < 5; i++) { cx.fillStyle = S[i] + (i === lv ? '33' : '14'); cx.fillRect(L, Y(bands[i + 1]), w - L - Rr, Y(bands[i]) - Y(bands[i + 1])); }
+    cx.font = '600 10.5px Pretendard Variable, sans-serif'; cx.textBaseline = 'middle';
+    TH.forEach((th, i) => { cx.strokeStyle = S[i + 1]; cx.setLineDash([3, 4]); cx.lineWidth = 1; cx.beginPath(); cx.moveTo(L, Y(th)); cx.lineTo(w - Rr, Y(th)); cx.stroke(); cx.setLineDash([]); cx.fillStyle = S[i + 1]; cx.fillText(th + '°', 4, Y(th)); });
+    cx.fillStyle = '#7D84A0'; cx.textBaseline = 'alphabetic';
+    for (let k = 0; k <= MIN; k += 12) cx.fillText(hh(k), Math.min(X(k) - 12, w - 40), h - 4);
+    // AI prediction (dashed, ahead of actual)
+    const pe = Math.min(MIN, m + AHEAD);
+    cx.beginPath(); for (let k = m; k <= pe; k += .25) { const v = T(k) + (k - m) * .12; k === m ? cx.moveTo(X(k), Y(v)) : cx.lineTo(X(k), Y(v)); }
+    cx.strokeStyle = '#4BA0F7'; cx.setLineDash([5, 4]); cx.lineWidth = 2; cx.stroke(); cx.setLineDash([]);
+    // actual
+    cx.beginPath(); for (let k = 0; k <= m; k += .2) k ? cx.lineTo(X(k), Y(T(k))) : cx.moveTo(X(0), Y(T(0)));
+    cx.strokeStyle = '#fff'; cx.lineWidth = 2.2; cx.stroke();
+    // crossing markers
+    TH.forEach((th, i) => {
+      const pm = pred[i];
+      if (pm != null && pm <= m) { cx.strokeStyle = '#4BA0F7'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(X(pm), Y(th), 5, 0, 7); cx.stroke(); }
+      const am = actual[i];
+      if (am != null && am <= m) {
+        cx.strokeStyle = S[i + 1]; cx.globalAlpha = .5; cx.beginPath(); cx.moveTo(X(am), top); cx.lineTo(X(am), h - bot); cx.stroke(); cx.globalAlpha = 1;
+        cx.fillStyle = S[i + 1]; cx.beginPath(); cx.arc(X(am), Y(th), 5.5, 0, 7); cx.fill(); cx.strokeStyle = '#20223D'; cx.lineWidth = 2; cx.stroke();
+        const lb = `${LV[i + 1]} ${hh(am)}`, tw = cx.measureText(lb).width + 12, bx = Math.min(X(am) - tw - 6, w - tw - Rr), by = Y(th) - 26;
+        cx.fillStyle = S[i + 1]; cx.beginPath(); cx.roundRect(Math.max(L, bx), by, tw, 18, 9); cx.fill(); cx.fillStyle = '#fff'; cx.textBaseline = 'middle'; cx.fillText(lb, Math.max(L, bx) + 6, by + 9.5); cx.textBaseline = 'alphabetic';
+      }
+    });
+    const v = T(m); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(X(m), Y(v), 4.5, 0, 7); cx.fill();
+  }
+  function tick(dt) {
+    if (!playing) return;
+    if (m >= MIN) { hold += dt; if (hold > 3) restart(); return; }
+    m = Math.min(MIN, m + dt * MIN / DUR);
+    const v = T(m);
+    $('#hT').textContent = v.toFixed(1) + '°C'; $('#clk').textContent = hh(m);
+    const np = pred.filter(p => p != null && p <= m).length;
+    if (np > shownPred) { shownPred = np; const i = np; if (i > lvOf(v)) note('#4BA0F7', `<b>AI 예측 · ${hh(m)}</b>&nbsp;— 약 ${Math.round(actual[i - 1] - m)}분 뒤 ${LV[i]} 단계 도달 예상`); }
+    setLv(lvOf(v)); draw();
+  }
+  function restart() { m = 0; hold = 0; shownPred = 0; lv = -1; toast.classList.remove('on'); setLv(0); draw(); }
+  gsap.ticker.add((t, dt) => tick(dt / 1000));
+  ScrollTrigger.create({ trigger: '#room', start: 'top 80%', end: 'bottom top', onToggle: s => playing = s.isActive });
+  $('#replay').addEventListener('click', restart);
+  restart();
+})();
+
+/* live panel */
+(function live() {
+  const cv = $('#chart'), cx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio);
+  const N = 90, series = [[], [], []], base = [24, 26.5, 22.5], col = ['#4BA0F7', '#FFFFFF', '#7CA72E'];
+  series.forEach((s, k) => { let v = base[k]; for (let i = 0; i < N; i++) { v += (Math.random() - .5) * .5 + (base[k] - v) * .08; s.push(v); } });
+  function size() { cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, lo = 19, hi = 31; cx.clearRect(0, 0, w, h);
+    cx.strokeStyle = 'rgba(255,255,255,.08)'; cx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { cx.beginPath(); cx.moveTo(0, h * i / 4); cx.lineTo(w, h * i / 4); cx.stroke(); }
+    series.forEach((s, k) => { cx.beginPath(); s.forEach((v, i) => { const x = i / (N - 1) * w, y = h - (v - lo) / (hi - lo) * h; i ? cx.lineTo(x, y) : cx.moveTo(x, y); });
+      cx.strokeStyle = col[k]; cx.lineWidth = k ? 1.2 : 2; cx.globalAlpha = k ? .6 : 1; cx.stroke(); cx.globalAlpha = 1; });
+  }
+  setInterval(() => {
+    series.forEach((s, k) => { const v = s[N - 1]; s.push(v + (Math.random() - .5) * .5 + (base[k] - v) * .08); s.shift(); });
+    draw();
+    $('#kT').textContent = ((series[0][N - 1] + series[1][N - 1] + series[2][N - 1]) / 3).toFixed(1) + '°';
+    $('#kS').textContent = Math.round(66 + Math.sin(Date.now() / 4000) * 4) + '%';
+    $('#clock').textContent = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  }, 700);
+  draw();
+  const names = ['서울 강남', '세종 청사', '부산 해운대', '광주 상무', '대전 둔산', '인천 송도', '울산 남구', '수원 영통', '전주 효자'];
+  $('#sites').innerHTML = names.map(n => `<span><i style="background:${S[0]}"></i>${n}</span>`).join('');
+  setInterval(() => { const s = $$('#sites i'); s.forEach(i => i.style.background = S[0]); s[Math.floor(Math.random() * s.length)].style.background = S[Math.random() < .8 ? 1 : 2]; }, 3200);
+})();
+
+/* story reveals */
+$$('[data-reveal]').forEach(img => {
+  gsap.to(img, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: img, start: 'top 85%' } });
+  gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
+});
+$$('.story h3, .story p').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+
+/* gallery marquee */
+(function gal() {
+  const imgs = ['p01', 'w04', 'p03', 'w02', 'p04', 'w06', 'm07_final', 'w08', 'p02', 'w05', 's02', 'w03', 's03'];
+  const fig = a => a.map(n => `<figure><img src="img/${n}.jpg" alt="" loading="lazy"></figure>`).join('');
+  const r1 = $('#row1'), r2 = $('#row2');
+  r1.innerHTML = fig(imgs.slice(0, 6)).repeat(2); r2.innerHTML = fig(imgs.slice(6)).repeat(2);
+  let x1 = 0, x2 = 0, v = 0;
+  lenis.on('scroll', e => { v = e.velocity; });
+  gsap.ticker.add(() => {
+    const sp = .6 + Math.abs(v) * .35, w1 = r1.scrollWidth / 2, w2 = r2.scrollWidth / 2;
+    x1 = (x1 - sp) % w1; x2 = (x2 + sp) % w2; if (x2 > 0) x2 -= w2;
+    const sk = gsap.utils.clamp(-8, 8, v * .25);
+    r1.style.transform = `translateX(${x1}px) skewX(${sk}deg)`; r2.style.transform = `translateX(${x2}px) skewX(${sk}deg)`; v *= .92;
+  });
+})();
+
+/* CTA */
+const cchars = split($('#ctaTxt'));
+gsap.to(cchars, { color: '#FFFFFF', stagger: .1, ease: 'none', scrollTrigger: { trigger: '.spacer', start: 'top 80%', end: 'bottom bottom', scrub: true } });
+gsap.fromTo('.cta .sym', { rotate: -30, scale: .8 }, { rotate: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.spacer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+/* cursor + magnetic */
+(function cursor() {
+  if (matchMedia('(hover:none)').matches) return;
+  const d = $('.cur'), r = $('.cur-ring'); let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+  gsap.ticker.add(() => { rx += (x - rx) * .16; ry += (y - ry) * .16; d.style.transform = `translate(${x}px,${y}px)`; r.style.transform = `translate(${rx}px,${ry}px)`; });
+  $$('a,button,input,select,textarea,label').forEach(el => { el.addEventListener('mouseenter', () => r.classList.add('link')); el.addEventListener('mouseleave', () => r.classList.remove('link')); });
+  $$('.mag').forEach(m => {
+    m.addEventListener('mousemove', e => { const b = m.getBoundingClientRect(); gsap.to(m, { x: (e.clientX - b.left - b.width / 2) * .3, y: (e.clientY - b.top - b.height / 2) * .4, duration: .4 }); });
+    m.addEventListener('mouseleave', () => gsap.to(m, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }));
+  });
+})();
+
+addEventListener('load', () => { ScrollTrigger.refresh(); honeys.forEach(h => h.size()); });
+</script>
 </body>
 </html>
