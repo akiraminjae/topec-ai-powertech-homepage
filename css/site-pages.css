@@ -34,8 +34,8 @@ h3 { font-size: clamp(22px, 2.5vw, 33px); }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), var(--measure)); margin-inline: auto; }
 .site-bar { position: sticky; top: 0; z-index: 5; color: #fff; background: #14162a; border-bottom: 1px solid #ffffff30; }
 .site-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
-.site-logo { display: block; flex: 0 0 132px; }
-.site-logo img { width: 132px; height: 45px; object-fit: contain; object-position: left; }
+.site-logo { display: block; flex: 0 0 220px; }
+.site-logo img { width: 100%; height: auto; }
 .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.8vw, 40px); }
 .site-nav a, .footer-links a { text-decoration: none; }
 .site-nav a:hover, .site-nav [aria-current="page"], .footer-links a:hover {
@@ -119,8 +119,9 @@ h3 { font-size: clamp(22px, 2.5vw, 33px); }
 .site-footer p { font-size: 14px; }
 .site-footer address { color: #bac4df; font-style: normal; }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .site-bar-inner { min-height: 66px; gap: 12px; }
+  .site-logo { flex-basis: 190px; }
   .site-bar-inner > .site-nav { display: none; }
   .site-bar-inner > .pill-link { margin-left: auto; min-height: 38px; padding-inline: 13px; }
   .site-mobile { display: block; }
@@ -138,8 +139,11 @@ h3 { font-size: clamp(22px, 2.5vw, 33px); }
   .portrait { width: min(72%, 255px); }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 400px) {
   .site-bar-inner > .pill-link { display: none; }
   .site-mobile { margin-left: auto; }
+}
+
+@media (max-width: 375px) {
   .role-grid { grid-template-columns: 1fr; }
 }

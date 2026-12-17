@@ -44,6 +44,7 @@ img{ max-width:100%; display:block; } button{ font-family:inherit; cursor:pointe
 .site-header{ position:sticky; top:0; z-index:100; background:rgba(5,13,28,0.72); backdrop-filter:saturate(180%) blur(16px); border-bottom:1px solid var(--line); }
 .site-header .container{ display:flex; align-items:center; justify-content:space-between; height:78px; }
 .brand{ display:flex; align-items:center; gap:12px; font-weight:800; }
+.brand .brand-lockup, .footer-brand .brand-lockup{ width:200px; height:auto; }
 .brand-mark{ width:42px; height:42px; border-radius:11px; overflow:hidden; flex:none; background:#fff; padding:4px; }
 .brand-mark img{ width:100%; height:100%; }
 .brand-word{ display:flex; flex-direction:column; line-height:1.1; }

@@ -48,13 +48,13 @@ canvas.honey{position:absolute;inset:0;width:100%;height:100%;display:block}
 .loader svg{width:120px;height:138px;overflow:visible}
 .loader .ring{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:miter}
 .loader .num{position:absolute;left:var(--pad);bottom:40px;font-size:clamp(64px,10vw,150px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.loader .cap{position:absolute;right:var(--pad);bottom:52px;font-size:13px;letter-spacing:.18em;color:#AEB6CF}
+.loader .cap{position:absolute;right:var(--pad);bottom:52px;display:grid;gap:4px;text-align:right;font-size:13px;font-weight:650;letter-spacing:.10em;color:#D9E4FC}
 
 /* header */
 .hd{position:fixed;left:0;right:0;top:0;z-index:100;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);color:#fff;transition:transform .5s cubic-bezier(.7,0,.2,1),background .4s,color .4s,border-color .4s;border-bottom:1px solid rgba(255,255,255,.22)}
 .hd.hide{transform:translateY(-100%)}
 .hd.solid{background:rgba(242,242,238,.94);backdrop-filter:blur(10px);color:var(--ink);border-color:var(--line)}
-.hd .logo{height:46px;width:122px;position:relative;flex:none} .hd .logo img{height:46px;width:auto;max-width:none;position:absolute;left:0;top:0;transition:opacity .4s} .hd .logo .c{opacity:0} .hd.solid .logo .w{opacity:0} .hd.solid .logo .c{opacity:1}
+.hd .logo{width:220px;aspect-ratio:277/60;position:relative;flex:none} .hd .logo img{width:100%;height:auto;position:absolute;left:0;top:0;transition:opacity .4s} .hd .logo .c{opacity:0} .hd.solid .logo .w{opacity:0} .hd.solid .logo .c{opacity:1}
 .hd nav{display:flex;gap:38px;font-size:15px;font-weight:500}
 .hd nav a{position:relative} .hd nav a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
 .hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
@@ -247,7 +247,7 @@ canvas.honey{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:900px){
   .hd{height:68px}
   .hd nav{display:none}
-  .hd .logo{width:101px;height:38px} .hd .logo img{height:38px}
+  .hd .logo{width:190px}
   .hd .pill{height:38px;padding:0 16px;font-size:13px}
   .br-m{display:inline}
   .hero h1{font-size:clamp(38px,10.5vw,64px)}
@@ -294,11 +294,11 @@ canvas.honey{position:absolute;inset:0;width:100%;height:100%;display:block}
     </g>
   </svg>
   <div class="num"><span id="pct">0</span></div>
-  <div class="cap">ESS TOTALCARE · FOR TOPEC</div>
+  <div class="cap"><span>ESS 토탈케어</span><span>TOPEC AI POWERTECH</span></div>
 </div>
 
 <header class="hd" id="hd">
-  <a href="#top" class="logo" aria-label="토펙에이아이파워텍 홈"><img class="w" src="assets/logo_kr_white.svg" alt=""><img class="c" src="assets/logo_kr_color.svg" alt=""></a>
+  <a href="#top" class="logo" aria-label="ESS 토탈케어 · TOPEC AI POWERTECH 홈"><img class="w" src="assets/logo_kr_white.svg" alt=""><img class="c" src="assets/logo_kr_color.svg" alt=""></a>
   <nav aria-label="주 메뉴"><a href="about.html">회사소개</a><a href="business.html">사업분야</a><a href="#monitor">관제 데모</a><a href="location.html">오시는 길</a></nav>
   <a class="pill mag" href="location.html#contact">도입 문의 <i></i></a>
   <details class="mobile-nav"><summary>메뉴</summary><nav aria-label="모바일 메뉴"><a href="about.html">회사소개</a><a href="business.html">사업분야</a><a href="#monitor">관제 데모</a><a href="location.html">오시는 길</a><a href="location.html#contact">도입 문의</a></nav></details>

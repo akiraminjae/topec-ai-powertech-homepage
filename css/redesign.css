@@ -53,9 +53,12 @@
   .mobile-nav a { padding: 10px 14px; }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 400px) {
   .hd > a.pill { display: none; }
   .hd .mobile-nav { margin-left: auto; }
+}
+
+@media (max-width: 350px) {
   .company-ceo { grid-template-columns: 1fr; }
   .company-ceo img { width: min(45%, 140px); }
 }
