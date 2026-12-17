@@ -496,7 +496,7 @@ const lenis = new Lenis({ lerp: .085, smoothWheel: true });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 lenis.stop();
-$('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
+$$('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
   const destination = anchor.getAttribute('href');
   if (!document.querySelector(destination)) return;
   event.preventDefault();
